@@ -28,7 +28,7 @@ async fn an_admin_can_publish_edit_and_delete_leadership_members(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/leadership");
 
     let member = LeadershipMember::first_where(LeadershipMember::slug.eq("director-general"))
         .await?
@@ -48,7 +48,7 @@ async fn an_admin_can_publish_edit_and_delete_leadership_members(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/leadership");
 
     app.assert_database_has(
         "leadership_members",
@@ -63,7 +63,7 @@ async fn an_admin_can_publish_edit_and_delete_leadership_members(
     app.delete(&format!("/leadership-members/{}", member.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/leadership");
 
     app.assert_database_missing("leadership_members", json!({ "id": member.id }))
         .await;

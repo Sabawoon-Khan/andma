@@ -58,7 +58,7 @@ pub struct NewJobOpening {
 
 pub async fn store(Valid(input): Valid<NewJobOpening>) -> laravel::Result<Redirect> {
     create!(JobOpening { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/careers"))
 }
 
 pub async fn update(
@@ -66,7 +66,7 @@ pub async fn update(
     Valid(input): Valid<JobOpeningInput>,
 ) -> laravel::Result<Redirect> {
     update!(job_opening { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/careers"))
 }
 
 pub async fn destroy(
@@ -76,5 +76,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     job_opening.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/careers"))
 }

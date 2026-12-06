@@ -1,6 +1,8 @@
 use laravel::auth::Authenticated;
 use laravel::inertia::{self, Page, props};
 use laravel::model::Relation;
+use laravel::prelude::*;
+use serde::Deserialize;
 
 use crate::models::{
     Announcement, BlogPost, ContactMessage, Directorate, DisasterPublication, DisasterReport,
@@ -8,9 +10,74 @@ use crate::models::{
     SitePage, User, UserPolicy, VolunteerApplication, Warning,
 };
 
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum DashboardSection {
+    Overview,
+    Inbox,
+    Warnings,
+    News,
+    Blogs,
+    Pages,
+    Gallery,
+    Hazards,
+    Directorates,
+    Partners,
+    Leadership,
+    Careers,
+    Opportunities,
+    Accounts,
+}
+
+impl DashboardSection {
+    fn as_str(self) -> &'static str {
+        match self {
+            Self::Overview => "overview",
+            Self::Inbox => "inbox",
+            Self::Warnings => "warnings",
+            Self::News => "news",
+            Self::Blogs => "blogs",
+            Self::Pages => "pages",
+            Self::Gallery => "gallery",
+            Self::Hazards => "hazards",
+            Self::Directorates => "directorates",
+            Self::Partners => "partners",
+            Self::Leadership => "leadership",
+            Self::Careers => "careers",
+            Self::Opportunities => "opportunities",
+            Self::Accounts => "accounts",
+        }
+    }
+
+    fn requires_manage(self) -> bool {
+        !matches!(self, Self::News)
+    }
+
+    fn path(self) -> String {
+        format!("/dashboard/{}", self.as_str())
+    }
+}
+
 #[laravel::auth::page(home)]
-pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<Page> {
+pub async fn home(Authenticated(user): Authenticated<User>) -> Redirect {
+    if UserPolicy::administer(&user) {
+        Redirect::to(DashboardSection::Overview.path())
+    } else {
+        Redirect::to(DashboardSection::News.path())
+    }
+}
+
+pub async fn show(
+    Authenticated(user): Authenticated<User>,
+    Params(section): Params<DashboardSection>,
+) -> laravel::Result<Page> {
     let can_manage = UserPolicy::administer(&user);
+    let section = if section.requires_manage() && !can_manage {
+        DashboardSection::News
+    } else {
+        section
+    };
+
     let announcements = Announcement::query().order_by(Announcement::id.desc());
     let announcements = if can_manage {
         announcements.get().await?
@@ -152,6 +219,7 @@ pub async fn show(Authenticated(user): Authenticated<User>) -> laravel::Result<P
         props! {
             user,
             can_manage,
+            section => section.as_str(),
             announcements,
             accounts,
             contact_messages,

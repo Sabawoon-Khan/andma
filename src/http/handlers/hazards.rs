@@ -193,7 +193,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewDisasterType>) -> laravel::Result<Redirect> {
     create!(DisasterType { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/hazards"))
 }
 
 pub async fn update(
@@ -201,7 +201,7 @@ pub async fn update(
     Valid(input): Valid<DisasterTypeInput>,
 ) -> laravel::Result<Redirect> {
     update!(disaster_type { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/hazards"))
 }
 
 pub async fn destroy(
@@ -211,7 +211,7 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     disaster_type.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/hazards"))
 }
 
 pub async fn store_publication(
@@ -219,7 +219,7 @@ pub async fn store_publication(
     Valid(input): Valid<NewDisasterPublication>,
 ) -> laravel::Result<Redirect> {
     create!(disaster_type.publications() { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/hazards"))
 }
 
 pub async fn destroy_publication(
@@ -229,5 +229,5 @@ pub async fn destroy_publication(
     user.authorize(UserPolicy::administer, ()).await?;
     disaster_publication.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/hazards"))
 }

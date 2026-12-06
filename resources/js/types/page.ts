@@ -38,6 +38,7 @@ export interface UiCopy {
     opportunities: string;
     partners: string;
     volunteers: string;
+    incidents: string;
     blogs: string;
     pages: string;
     gallery: string;

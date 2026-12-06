@@ -83,9 +83,9 @@ async fn an_admin_can_publish_edit_and_delete_warnings(app: Application) -> lara
             ("ends_on", "2026-07-05"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/warnings");
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -113,7 +113,7 @@ async fn an_admin_can_publish_edit_and_delete_warnings(app: Application) -> lara
             ("ends_on", "2026-07-06"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/warnings");
 
     app.assert_database_has(
         "warnings",
@@ -136,7 +136,7 @@ async fn an_admin_can_publish_edit_and_delete_warnings(app: Application) -> lara
     app.delete(&format!("/warning-listings/{}", warning.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/warnings");
 
     app.assert_database_missing("warnings", json!({ "id": warning.id }))
         .await;

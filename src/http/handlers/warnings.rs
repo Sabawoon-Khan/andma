@@ -98,7 +98,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewWarning>) -> laravel::Result<Redirect> {
     create!(Warning { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/warnings"))
 }
 
 pub async fn update(
@@ -106,7 +106,7 @@ pub async fn update(
     Valid(input): Valid<WarningInput>,
 ) -> laravel::Result<Redirect> {
     update!(warning { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/warnings"))
 }
 
 pub async fn destroy(
@@ -116,5 +116,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     warning.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/warnings"))
 }

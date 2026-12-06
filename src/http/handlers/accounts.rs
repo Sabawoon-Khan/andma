@@ -26,10 +26,10 @@ pub struct AccountRole {
 
 pub async fn store(Valid(input): Valid<NewAccount>) -> laravel::Result<Redirect> {
     create!(User { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/accounts"))
 }
 
 pub async fn update(mut account: User, Valid(input): Valid<AccountRole>) -> laravel::Result<Redirect> {
     update!(account { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/accounts"))
 }

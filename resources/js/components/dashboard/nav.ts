@@ -49,3 +49,11 @@ export const sectionMeta = Object.fromEntries(sections.map((item) => [item.id, i
     SectionId,
     (typeof sections)[number]
 >;
+
+export function sectionPath(id: SectionId): string {
+    return `/dashboard/${id}`;
+}
+
+export function isSectionId(value: string): value is SectionId {
+    return value in sectionMeta;
+}

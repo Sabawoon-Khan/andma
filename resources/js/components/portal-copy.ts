@@ -14,6 +14,7 @@ export const sections = [
     'opportunities',
     'partners',
     'volunteers',
+    'incidents',
     'blogs',
     'pages',
     'gallery',
@@ -58,6 +59,7 @@ const copy = {
     themeToDark: ['Switch to dark mode', 'رفتن به حالت تاریک', 'تیاره حالت ته تلل'],
     skip: ['Skip to content', 'رفتن به محتوا', 'منځپانګې ته لاړ شئ'],
     warnings: ['Early warnings', 'هشدارهای پیش از وقوع', 'مخکیني خبرداري'],
+    incidents: ['Incidents', 'حوادث', 'پېښې'],
     risk: ['Disaster risk', 'خطر حوادث', 'د پېښو خطر'],
     preparedness: ['Preparedness', 'آمادگی', 'چمتووالی'],
     contacts: ['Emergency contacts', 'شماره‌های تماس اضطراری', 'د بېړنیو اړیکو شمېرې'],
@@ -960,6 +962,11 @@ const copy = {
     navSubHome: ['Return to the public homepage', 'بازگشت به صفحهٔ اصلی عمومی', 'عامه کور پاڼې ته ستانه'],
 
     navSubWarnings: ['Official alerts and what to do', 'هشدارهای رسمی و اقدامات لازم', 'رسمي خبرداري او اړین اقدام'],
+    navSubIncidents: [
+        'Deaths, missing, injuries, and provincial impact',
+        'کشته، مفقود، مجروح و تأثیر ولایتی',
+        'مړي، ورک، ټپیان او ولایتي اغېز',
+    ],
     navSubRisk: ['Hazard maps and risk information', 'نقشه‌های خطر و اطلاعات ریسک', 'د خطر نقشې او معلومات'],
     navSubPreparedness: ['Family plans and emergency kits', 'برنامهٔ خانواده و بستهٔ اضطراری', 'د کورنۍ پلان او بېړنی بکس'],
     navSubContacts: ['Call, email, or visit ANDMA', 'تماس، ایمیل یا مراجعه به اداره', 'زنګ، برېښنالیک یا لیدنه'],

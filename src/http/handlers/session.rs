@@ -29,7 +29,7 @@ pub async fn store(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Resu
     rate_limit::hit(&key, limit).await?;
     auth.attempt(&form.email, &form.password).await?;
 
-    Ok(Redirect::intended(dashboard::show, ()))
+    Ok(Redirect::intended(dashboard::home, ()))
 }
 
 pub async fn destroy(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {

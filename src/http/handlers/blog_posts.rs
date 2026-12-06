@@ -90,7 +90,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewBlogPost>) -> laravel::Result<Redirect> {
     create!(BlogPost { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/blogs"))
 }
 
 pub async fn update(
@@ -98,7 +98,7 @@ pub async fn update(
     Valid(input): Valid<BlogPostInput>,
 ) -> laravel::Result<Redirect> {
     update!(blog_post { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/blogs"))
 }
 
 pub async fn destroy(
@@ -108,5 +108,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     blog_post.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/blogs"))
 }

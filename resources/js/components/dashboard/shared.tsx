@@ -50,7 +50,7 @@ export function PanelShell({
             <section className="min-w-0">
                 <div className="mb-4 flex items-center justify-between gap-3">
                     <h2 className="text-base font-semibold tracking-[-0.02em]">{title}</h2>
-                    <span className="rounded-full bg-[#f1f2f6] px-2.5 py-1 text-[11px] font-semibold text-andma-ink-soft">
+                    <span className="inline-flex items-center rounded-md bg-[#f1f2f6] px-2 py-0.5 text-[11px] font-semibold text-andma-ink-soft">
                         {countLabel}
                     </span>
                 </div>

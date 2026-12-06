@@ -69,9 +69,9 @@ async fn an_admin_can_publish_edit_and_delete_site_pages(app: Application) -> la
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/pages");
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -94,7 +94,7 @@ async fn an_admin_can_publish_edit_and_delete_site_pages(app: Application) -> la
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/pages");
 
     app.assert_database_has(
         "site_pages",
@@ -115,7 +115,7 @@ async fn an_admin_can_publish_edit_and_delete_site_pages(app: Application) -> la
     app.delete(&format!("/site-pages/{}", page.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/pages");
 
     app.assert_database_missing("site_pages", json!({ "id": page.id }))
         .await;

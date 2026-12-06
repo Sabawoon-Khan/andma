@@ -1951,18 +1951,28 @@ html.dark .minister-message-frame {
 }
 
 .dashboard-workspace {
+    --dash-radius: 0.625rem;
+    --dash-radius-lg: 0.875rem;
+    --dash-border: #e8eaef;
+    --dash-surface: #ffffff;
+    --dash-muted: #f4f5f7;
+    --dash-ink: var(--brand-ink);
+    --dash-soft: var(--brand-muted);
+    --dash-focus: color-mix(in srgb, var(--brand-primary) 22%, transparent);
     background:
-        radial-gradient(ellipse 80% 60% at 12% 18%, rgba(255, 176, 120, 0.28), transparent 55%),
-        radial-gradient(ellipse 70% 55% at 88% 12%, rgba(120, 168, 255, 0.32), transparent 52%),
-        radial-gradient(ellipse 55% 45% at 70% 88%, rgba(190, 150, 255, 0.14), transparent 50%),
-        linear-gradient(145deg, #f6f3ef 0%, #eef2f8 48%, #e8eef8 100%);
+        radial-gradient(ellipse 80% 60% at 12% 18%, rgba(255, 176, 120, 0.22), transparent 55%),
+        radial-gradient(ellipse 70% 55% at 88% 12%, rgba(120, 168, 255, 0.24), transparent 52%),
+        linear-gradient(145deg, #f7f8fb 0%, #f3f5f9 100%);
     padding: 0;
 }
 
 html.dark .dashboard-workspace {
+    --dash-border: var(--brand-border);
+    --dash-surface: var(--brand-surface);
+    --dash-muted: var(--brand-cream);
     background:
-        radial-gradient(ellipse 80% 60% at 12% 18%, rgba(232, 72, 72, 0.18), transparent 55%),
-        radial-gradient(ellipse 70% 55% at 88% 12%, rgba(56, 80, 160, 0.35), transparent 52%),
+        radial-gradient(ellipse 80% 60% at 12% 18%, rgba(232, 72, 72, 0.14), transparent 55%),
+        radial-gradient(ellipse 70% 55% at 88% 12%, rgba(56, 80, 160, 0.28), transparent 52%),
         linear-gradient(145deg, #0c101c 0%, #12192c 100%);
 }
 
@@ -2011,32 +2021,254 @@ html.dark .dashboard-topbar {
         radial-gradient(circle at top right, rgba(255, 176, 120, 0.08), transparent 28%);
 }
 
+.dashboard-soft-card,
+.dashboard-workspace .portal-card,
+.dashboard-table-wrap {
+    border-radius: 0.875rem;
+    background: var(--dash-surface);
+    border: 1px solid var(--dash-border);
+    box-shadow: none;
+}
+
 .dashboard-soft-card {
-    border-radius: 1.6rem;
-    background: var(--brand-surface);
-    border: 1px solid #eef1f6;
-    box-shadow: 0 18px 40px -34px rgba(15, 40, 80, 0.35);
+    box-shadow: 0 1px 0 rgba(15, 40, 80, 0.02);
 }
 
-html.dark .dashboard-soft-card {
-    border-color: var(--brand-border);
-    box-shadow: 0 18px 40px -34px rgba(0, 0, 0, 0.55);
+/* Shared form controls */
+.dashboard-workspace .portal-form {
+    gap: 0.9rem;
 }
 
-.dashboard-workspace .portal-card {
-    @apply rounded-[1.6rem] border-[#eef1f6] shadow-[0_18px_40px_-34px_rgba(15,40,80,0.35)];
+.dashboard-workspace .portal-form label {
+    gap: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--dash-soft);
 }
 
-.dashboard-workspace .portal-form :is(input, select, textarea) {
-    @apply rounded-xl border-[var(--brand-border)] bg-[#f7f8fb];
+.dashboard-workspace .portal-form :is(input, select, textarea),
+.dashboard-workspace .dashboard-field {
+    width: 100%;
+    min-height: 2.5rem;
+    border-radius: var(--dash-radius);
+    border: 1px solid var(--dash-border);
+    background: var(--dash-muted);
+    padding: 0.55rem 0.8rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--dash-ink);
+    box-shadow: none;
+    outline: none;
+    transition:
+        border-color 120ms ease,
+        background-color 120ms ease,
+        box-shadow 140ms ease;
+}
+
+.dashboard-workspace .portal-form textarea {
+    min-height: 6.5rem;
+    border-radius: var(--dash-radius-lg);
+    resize: vertical;
+}
+
+.dashboard-workspace .portal-form select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235a6478' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    padding-inline-end: 2.1rem;
+}
+
+.dashboard-workspace .portal-form :is(input, select, textarea):hover {
+    border-color: color-mix(in srgb, var(--dash-border) 40%, var(--brand-primary));
+}
+
+.dashboard-workspace .portal-form :is(input, select, textarea):focus,
+.dashboard-workspace .dashboard-field:focus,
+.dashboard-search:focus {
+    border-color: color-mix(in srgb, var(--brand-primary) 55%, var(--dash-border));
+    background: var(--dash-surface);
+    box-shadow: 0 0 0 3px var(--dash-focus);
+    outline: none;
+}
+
+.dashboard-workspace .portal-form :is(input, select, textarea):disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dashboard-workspace .portal-form input[type='checkbox'] {
+    width: 1rem;
+    height: 1rem;
+    min-height: 0;
+    padding: 0;
+    border-radius: 0.3rem;
+    accent-color: var(--brand-primary);
+    background: var(--dash-surface);
+}
+
+.dashboard-workspace .portal-form label:has(> input[type='checkbox']) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dash-ink);
+    letter-spacing: 0;
+}
+
+.dashboard-workspace .portal-form [role='alert'] {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--brand-red-dark);
+}
+
+.dashboard-workspace .portal-form .dashboard-form-error-banner {
+    margin: 0;
+    border-radius: var(--dash-radius);
+    border: 1px solid color-mix(in srgb, var(--brand-red) 28%, white);
+    background: color-mix(in srgb, var(--brand-red-soft) 70%, white);
+    padding: 0.7rem 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand-red-dark);
+}
+
+.dashboard-workspace .portal-form .dashboard-field-row {
+    display: grid;
+    gap: 0.9rem;
+}
+
+@media (min-width: 40rem) {
+    .dashboard-workspace .portal-form .dashboard-field-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem 0.9rem;
+    }
+}
+
+.dashboard-workspace .portal-form :is(input, select, textarea)[aria-invalid='true'] {
+    border-color: color-mix(in srgb, var(--brand-red) 55%, var(--dash-border));
+    background: color-mix(in srgb, var(--brand-red-soft) 35%, white);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-red) 16%, transparent);
+}
+
+.dashboard-workspace .portal-form small[role='status'] {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #047857;
 }
 
 .dashboard-workspace .portal-badge {
-    @apply bg-[#f1f2f6] text-andma-ink-soft;
+    background: var(--dash-muted);
+    color: var(--dash-soft);
+    border-radius: 999px;
+    font-weight: 600;
 }
 
-.dashboard-workspace .portal-button {
-    @apply rounded-full shadow-none;
+.dashboard-workspace .portal-button,
+.dashboard-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.35rem;
+    border-radius: var(--dash-radius);
+    background: var(--brand-ink);
+    color: #fff;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 0;
+    box-shadow: none;
+    transition:
+        background-color 120ms ease,
+        transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dashboard-workspace .portal-button:hover,
+.dashboard-btn:hover {
+    background: color-mix(in srgb, var(--brand-ink) 88%, white);
+}
+
+.dashboard-workspace .portal-button:disabled,
+.dashboard-btn:disabled {
+    opacity: 0.5;
+}
+
+.dashboard-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    border-radius: var(--dash-radius);
+    background: transparent;
+    color: var(--dash-soft);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    border: 0;
+}
+
+.dashboard-btn-secondary:hover {
+    color: var(--dash-ink);
+    background: var(--dash-muted);
+}
+
+.dashboard-workspace .dash-action {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    border: 0;
+    background: transparent;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.dashboard-workspace .dash-action-brand {
+    color: var(--brand-primary);
+}
+
+.dashboard-workspace .dash-action-brand:hover {
+    background: var(--brand-mint);
+}
+
+.dashboard-workspace .dash-action-danger {
+    color: var(--brand-red-dark);
+}
+
+.dashboard-workspace .dash-action-danger:hover {
+    background: var(--brand-red-soft);
+}
+
+.dashboard-workspace .dash-action-muted {
+    color: var(--dash-soft);
+}
+
+.dashboard-workspace .dash-action-muted:hover {
+    color: var(--dash-ink);
+    background: var(--dash-muted);
+}
+
+.dashboard-workspace .dash-action:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.dashboard-workspace .dashboard-form-actions,
+.dashboard-workspace .portal-form .flex.items-center.gap-4 {
+    margin-top: 0.35rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--dash-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .dashboard-table {
@@ -2045,22 +2277,23 @@ html.dark .dashboard-soft-card {
 }
 
 .dashboard-table thead th {
-    background: #f7f8fb;
-    color: var(--brand-muted);
-    font-size: 0.7rem;
+    background: var(--dash-muted);
+    color: var(--dash-soft);
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid #e8eaef;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--dash-border);
     white-space: nowrap;
 }
 
 .dashboard-table tbody td {
-    padding: 0.95rem 1rem;
-    border-bottom: 1px solid #f0f2f6;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--dash-border) 70%, transparent);
     vertical-align: middle;
-    color: var(--brand-ink);
+    color: var(--dash-ink);
+    font-size: 0.875rem;
 }
 
 .dashboard-table tbody tr:last-child td {
@@ -2068,25 +2301,20 @@ html.dark .dashboard-soft-card {
 }
 
 .dashboard-table tbody tr:hover td {
-    background: #fafbfd;
+    background: color-mix(in srgb, var(--dash-muted) 70%, transparent);
 }
 
-html.dark .dashboard-table thead th {
-    background: var(--brand-cream);
-    border-bottom-color: var(--brand-border);
+.dashboard-modal {
+    border: 1px solid var(--dash-border);
 }
 
-html.dark .dashboard-table tbody td {
-    border-bottom-color: var(--brand-border);
-}
-
-html.dark .dashboard-table tbody tr:hover td {
-    background: color-mix(in srgb, var(--brand-mint) 55%, transparent);
+.dashboard-modal-body {
+    background: var(--dash-surface);
 }
 
 .dashboard-modal .portal-form :is(input, select, textarea) {
-    border-radius: 0.85rem;
-    background: #f7f8fb;
+    border-radius: var(--dash-radius);
+    background: var(--dash-muted);
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {

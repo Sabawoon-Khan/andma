@@ -1,6 +1,6 @@
-import { Form, Link } from '@inertiajs/react';
+import { Form } from '@inertiajs/react';
 import { type Ref } from 'react';
-import { DataTable, Modal, StatusPill, TableActions, TextButton } from './ui';
+import { PanelHeader, ActionLink, DataTable, FormErrorBanner, Modal, StatusPill, TableActions, TextButton } from './ui';
 
 type BlogPost = {
     id: number;
@@ -64,12 +64,7 @@ export function BlogsPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Blog posts</h2>
-                <StatusPill>
-                    {posts.length} {posts.length === 1 ? 'post' : 'posts'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Blog posts" count={posts.length} />
             <DataTable columns={['Title', 'Category', 'Author', 'Status', '']} empty="No blog posts yet.">
                 {posts.map((item) => (
                     <tr key={item.id}>
@@ -84,12 +79,7 @@ export function BlogsPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/blogs/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/blogs/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -98,12 +88,7 @@ export function BlogsPanel({
                                     onBefore={() => window.confirm(`Delete “${item.title}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -134,17 +119,20 @@ function BlogForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/blog-posts/${item.id}` : '/blog-posts'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Title
-                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required />
+                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required  aria-invalid={Boolean(errors.title)}/>
                         {errors.title && <span role="alert">{errors.title}</span>}
                     </label>
                     <label>
@@ -156,7 +144,7 @@ function BlogForm({
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                             placeholder="preparedness-starts-at-home"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -166,7 +154,7 @@ function BlogForm({
                             defaultValue={item?.category ?? ''}
                             maxLength={80}
                             placeholder="preparedness"
-                        />
+                         aria-invalid={Boolean(errors.category)}/>
                         {errors.category && <span role="alert">{errors.category}</span>}
                     </label>
                     <label>
@@ -176,7 +164,7 @@ function BlogForm({
                             defaultValue={item?.author_name ?? ''}
                             maxLength={120}
                             placeholder="ANDMA Media"
-                        />
+                         aria-invalid={Boolean(errors.author_name)}/>
                         {errors.author_name && <span role="alert">{errors.author_name}</span>}
                     </label>
                     <label>
@@ -186,12 +174,12 @@ function BlogForm({
                             defaultValue={item?.summary ?? ''}
                             rows={2}
                             maxLength={500}
-                        />
+                         aria-invalid={Boolean(errors.summary)}/>
                         {errors.summary && <span role="alert">{errors.summary}</span>}
                     </label>
                     <label>
                         Full body
-                        <textarea name="body" defaultValue={item?.body} rows={8} maxLength={50000} required />
+                        <textarea name="body" defaultValue={item?.body} rows={8} maxLength={50000} required  aria-invalid={Boolean(errors.body)}/>
                         {errors.body && <span role="alert">{errors.body}</span>}
                     </label>
                     <label>
@@ -202,27 +190,27 @@ function BlogForm({
                             defaultValue={item?.cover_image ?? ''}
                             maxLength={500}
                             placeholder="https://"
-                        />
+                         aria-invalid={Boolean(errors.cover_image)}/>
                         {errors.cover_image && <span role="alert">{errors.cover_image}</span>}
                     </label>
                     <label>
                         Published on
-                        <input name="published_on" type="date" defaultValue={item?.published_on ?? ''} />
+                        <input name="published_on" type="date" defaultValue={item?.published_on ?? ''}  aria-invalid={Boolean(errors.published_on)}/>
                         {errors.published_on && <span role="alert">{errors.published_on}</span>}
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published} />
+                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published}  aria-invalid={Boolean(errors.published)}/>
                         Publish on the public blogs page
                     </label>
                     {errors.published && <p role="alert">{errors.published}</p>}
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save blog post'}
                         </button>
                         {(close || cancel) && (
                             <button
                                 type="button"
-                                className="text-sm font-semibold hover:underline"
+                                className="dashboard-btn-secondary"
                                 onClick={close ?? cancel}
                             >
                                 Cancel
@@ -255,12 +243,7 @@ export function PagesPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Site pages</h2>
-                <StatusPill>
-                    {pages.length} {pages.length === 1 ? 'page' : 'pages'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Site pages" count={pages.length} />
             <DataTable columns={['Title', 'Slug', 'Order', 'Status', '']} empty="No pages yet.">
                 {pages.map((item) => (
                     <tr key={item.id}>
@@ -275,12 +258,7 @@ export function PagesPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/pages/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/pages/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -289,12 +267,7 @@ export function PagesPanel({
                                     onBefore={() => window.confirm(`Delete “${item.title}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -325,17 +298,20 @@ function PageForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/site-pages/${item.id}` : '/site-pages'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Title
-                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required />
+                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required  aria-invalid={Boolean(errors.title)}/>
                         {errors.title && <span role="alert">{errors.title}</span>}
                     </label>
                     <label>
@@ -347,7 +323,7 @@ function PageForm({
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                             placeholder="mandate"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -357,7 +333,7 @@ function PageForm({
                             type="number"
                             defaultValue={item?.sort_order ?? 0}
                             min={0}
-                        />
+                         aria-invalid={Boolean(errors.sort_order)}/>
                         {errors.sort_order && <span role="alert">{errors.sort_order}</span>}
                     </label>
                     <label>
@@ -367,27 +343,27 @@ function PageForm({
                             defaultValue={item?.summary ?? ''}
                             rows={2}
                             maxLength={500}
-                        />
+                         aria-invalid={Boolean(errors.summary)}/>
                         {errors.summary && <span role="alert">{errors.summary}</span>}
                     </label>
                     <label>
                         Full body
-                        <textarea name="body" defaultValue={item?.body} rows={8} maxLength={50000} required />
+                        <textarea name="body" defaultValue={item?.body} rows={8} maxLength={50000} required  aria-invalid={Boolean(errors.body)}/>
                         {errors.body && <span role="alert">{errors.body}</span>}
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published} />
+                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published}  aria-invalid={Boolean(errors.published)}/>
                         Publish on the public pages list
                     </label>
                     {errors.published && <p role="alert">{errors.published}</p>}
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save page'}
                         </button>
                         {(close || cancel) && (
                             <button
                                 type="button"
-                                className="text-sm font-semibold hover:underline"
+                                className="dashboard-btn-secondary"
                                 onClick={close ?? cancel}
                             >
                                 Cancel
@@ -420,12 +396,7 @@ export function GalleryAlbumsPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Gallery albums</h2>
-                <StatusPill>
-                    {albums.length} {albums.length === 1 ? 'album' : 'albums'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Gallery albums" count={albums.length} />
             <DataTable columns={['Title', 'Photos', 'Order', 'Status', '']} empty="No gallery albums yet.">
                 {albums.map((item) => (
                     <tr key={item.id}>
@@ -440,12 +411,7 @@ export function GalleryAlbumsPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/gallery/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/gallery/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -454,12 +420,7 @@ export function GalleryAlbumsPanel({
                                     onBefore={() => window.confirm(`Delete “${item.title}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -490,12 +451,7 @@ export function GalleryAlbumsPanel({
                                                 onBefore={() => window.confirm('Delete this photo?')}
                                             >
                                                 {({ processing }) => (
-                                                    <button
-                                                        disabled={processing}
-                                                        className="font-semibold text-andma-red-dark hover:underline"
-                                                    >
-                                                        Remove
-                                                    </button>
+                                                    <TextButton type="submit" tone="danger" disabled={processing}>Remove</TextButton>
                                                 )}
                                             </Form>
                                         </li>
@@ -505,30 +461,34 @@ export function GalleryAlbumsPanel({
                                 <p className="mb-4 text-sm text-andma-ink-soft">No photos yet.</p>
                             )}
                             <Form
+                                noValidate
+                                options={{ preserveScroll: true }}
                                 action={`/gallery-albums/${editingItem.id}/photos`}
                                 method="post"
                                 className="portal-form"
                                 resetOnSuccess
                             >
-                                {({ errors, processing, recentlySuccessful }) => (
+                                {({ errors, hasErrors, processing, recentlySuccessful }) => (
                                     <>
-                                        <label>
+                                        
+                    <FormErrorBanner show={hasErrors} />
+                    <label>
                                             Add photo URL
                                             <input
                                                 name="image_url"
                                                 defaultValue="/images/gallery/"
                                                 maxLength={500}
                                                 required
-                                            />
+                                             aria-invalid={Boolean(errors.image_url)}/>
                                             {errors.image_url && <span role="alert">{errors.image_url}</span>}
                                         </label>
                                         <label>
                                             Caption
-                                            <input name="caption" maxLength={240} />
+                                            <input name="caption" maxLength={240}  aria-invalid={Boolean(errors.caption)}/>
                                             {errors.caption && <span role="alert">{errors.caption}</span>}
                                         </label>
-                                        <input type="hidden" name="published" value="true" />
-                                        <button className="portal-button" disabled={processing}>
+                                        <input type="hidden" name="published" value="true"  aria-invalid={Boolean(errors.published)}/>
+                                        <button className="dashboard-btn" disabled={processing}>
                                             Add photo
                                         </button>
                                         {recentlySuccessful && <small role="status">Photo added.</small>}
@@ -556,17 +516,20 @@ function GalleryAlbumForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/gallery-albums/${item.id}` : '/gallery-albums'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Title
-                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required />
+                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required  aria-invalid={Boolean(errors.title)}/>
                         {errors.title && <span role="alert">{errors.title}</span>}
                     </label>
                     <label>
@@ -578,7 +541,7 @@ function GalleryAlbumForm({
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                             placeholder="field-operations"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -588,7 +551,7 @@ function GalleryAlbumForm({
                             type="number"
                             defaultValue={item?.sort_order ?? 0}
                             min={0}
-                        />
+                         aria-invalid={Boolean(errors.sort_order)}/>
                         {errors.sort_order && <span role="alert">{errors.sort_order}</span>}
                     </label>
                     <label>
@@ -598,7 +561,7 @@ function GalleryAlbumForm({
                             defaultValue={item?.summary ?? ''}
                             rows={2}
                             maxLength={500}
-                        />
+                         aria-invalid={Boolean(errors.summary)}/>
                         {errors.summary && <span role="alert">{errors.summary}</span>}
                     </label>
                     <label>
@@ -608,27 +571,27 @@ function GalleryAlbumForm({
                             defaultValue={item?.cover_image ?? ''}
                             maxLength={500}
                             placeholder="/images/gallery/photo-field-1.jpg"
-                        />
+                         aria-invalid={Boolean(errors.cover_image)}/>
                         {errors.cover_image && <span role="alert">{errors.cover_image}</span>}
                     </label>
                     <label>
                         Published on
-                        <input name="published_on" type="date" defaultValue={item?.published_on ?? ''} />
+                        <input name="published_on" type="date" defaultValue={item?.published_on ?? ''}  aria-invalid={Boolean(errors.published_on)}/>
                         {errors.published_on && <span role="alert">{errors.published_on}</span>}
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published} />
+                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published}  aria-invalid={Boolean(errors.published)}/>
                         Publish on the public gallery
                     </label>
                     {errors.published && <p role="alert">{errors.published}</p>}
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save album'}
                         </button>
                         {(close || cancel) && (
                             <button
                                 type="button"
-                                className="text-sm font-semibold hover:underline"
+                                className="dashboard-btn-secondary"
                                 onClick={close ?? cancel}
                             >
                                 Cancel
@@ -699,12 +662,7 @@ export function HazardsPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Disaster types</h2>
-                <StatusPill>
-                    {hazards.length} {hazards.length === 1 ? 'type' : 'types'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Disaster types" count={hazards.length} />
             <DataTable columns={['Title', 'Code', 'Publications', 'Status', '']} empty="No disaster types yet.">
                 {hazards.map((item) => (
                     <tr key={item.id}>
@@ -719,12 +677,7 @@ export function HazardsPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/hazards/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/hazards/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -733,12 +686,7 @@ export function HazardsPanel({
                                     onBefore={() => window.confirm(`Delete “${item.title_en}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -769,12 +717,7 @@ export function HazardsPanel({
                                                 onBefore={() => window.confirm('Delete this publication?')}
                                             >
                                                 {({ processing }) => (
-                                                    <button
-                                                        disabled={processing}
-                                                        className="font-semibold text-andma-red-dark hover:underline"
-                                                    >
-                                                        Remove
-                                                    </button>
+                                                    <TextButton type="submit" tone="danger" disabled={processing}>Remove</TextButton>
                                                 )}
                                             </Form>
                                         </li>
@@ -784,16 +727,20 @@ export function HazardsPanel({
                                 <p className="mb-4 text-sm text-andma-ink-soft">No publications yet.</p>
                             )}
                             <Form
+                                noValidate
+                                options={{ preserveScroll: true }}
                                 action={`/disaster-types/${editingItem.id}/publications`}
                                 method="post"
                                 className="portal-form"
                                 resetOnSuccess
                             >
-                                {({ errors, processing, recentlySuccessful }) => (
+                                {({ errors, hasErrors, processing, recentlySuccessful }) => (
                                     <>
-                                        <label>
+                                        
+                    <FormErrorBanner show={hasErrors} />
+                    <label>
                                             Publication title (EN)
-                                            <input name="title_en" required maxLength={200} />
+                                            <input name="title_en" required maxLength={200}  aria-invalid={Boolean(errors.title_en)}/>
                                             {errors.title_en && <span role="alert">{errors.title_en}</span>}
                                         </label>
                                         <label>
@@ -812,15 +759,15 @@ export function HazardsPanel({
                                                 maxLength={160}
                                                 pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                                                 placeholder={`${editingItem.slug}-guide`}
-                                            />
+                                             aria-invalid={Boolean(errors.slug)}/>
                                             {errors.slug && <span role="alert">{errors.slug}</span>}
                                         </label>
                                         <label>
                                             Document URL
                                             <input name="document_url" maxLength={500} />
                                         </label>
-                                        <input type="hidden" name="published" value="true" />
-                                        <button className="portal-button" disabled={processing}>
+                                        <input type="hidden" name="published" value="true"  aria-invalid={Boolean(errors.published)}/>
+                                        <button className="dashboard-btn" disabled={processing}>
                                             Add publication
                                         </button>
                                         {recentlySuccessful && <small role="status">Publication added.</small>}
@@ -848,14 +795,17 @@ function HazardForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/disaster-types/${item.id}` : '/disaster-types'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Title (EN)
                         <input
@@ -864,7 +814,7 @@ function HazardForm({
                             defaultValue={item?.title_en}
                             maxLength={200}
                             required
-                        />
+                         aria-invalid={Boolean(errors.title_en)}/>
                         {errors.title_en && <span role="alert">{errors.title_en}</span>}
                     </label>
                     <label>
@@ -884,7 +834,7 @@ function HazardForm({
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
                             placeholder="flood"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -895,7 +845,7 @@ function HazardForm({
                             maxLength={16}
                             required
                             placeholder="FL"
-                        />
+                         aria-invalid={Boolean(errors.code)}/>
                         {errors.code && <span role="alert">{errors.code}</span>}
                     </label>
                     <label>
@@ -905,7 +855,7 @@ function HazardForm({
                             type="number"
                             defaultValue={item?.sort_order ?? 0}
                             min={0}
-                        />
+                         aria-invalid={Boolean(errors.sort_order)}/>
                     </label>
                     <label>
                         Summary (EN)
@@ -950,20 +900,20 @@ function HazardForm({
                             defaultValue={item?.cover_image ?? ''}
                             maxLength={500}
                             placeholder="/images/gallery/photo-field-1.jpg"
-                        />
+                         aria-invalid={Boolean(errors.cover_image)}/>
                     </label>
                     <label className="flex items-center gap-2">
-                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published} />
+                        <input type="checkbox" name="published" value="true" defaultChecked={item?.published}  aria-invalid={Boolean(errors.published)}/>
                         Publish on the public hazards pages
                     </label>
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save disaster type'}
                         </button>
                         {(close || cancel) && (
                             <button
                                 type="button"
-                                className="text-sm font-semibold hover:underline"
+                                className="dashboard-btn-secondary"
                                 onClick={close ?? cancel}
                             >
                                 Cancel

@@ -20,11 +20,19 @@ import {
     OpportunitiesPanel,
 } from '../components/dashboard/StaffPanels';
 import { RoleSelect } from '../components/dashboard/shared';
-import { sectionMeta, type SectionId } from '../components/dashboard/nav';
-import { DataTable, Modal, StatusPill, TableActions, TextButton } from '../components/dashboard/ui';
+import { isSectionId, sectionMeta, sectionPath, type SectionId } from '../components/dashboard/nav';
+import {
+    PanelHeader,
+    DataTable,
+    FormErrorBanner,
+    Modal,
+    StatusPill,
+    TableActions,
+    TextButton,
+} from '../components/dashboard/ui';
 import PortalIcon from '../components/PortalIcon';
 import ThemeToggle from '../components/ThemeToggle';
-import { Form, Head, Link } from '@inertiajs/react';
+import { Form, Head, Link, router } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 type Role = 'admin' | 'staff' | 'member';
@@ -207,6 +215,7 @@ type Warning = {
 type Props = {
     user: Account;
     can_manage: boolean;
+    section: string;
     accounts: Account[];
     announcements: Announcement[];
     contact_messages: ContactMessage[];
@@ -273,6 +282,7 @@ type Section = SectionId;
 export default function Dashboard({
     user,
     can_manage,
+    section: sectionProp,
     accounts,
     announcements,
     contact_messages = [],
@@ -289,7 +299,11 @@ export default function Dashboard({
     leadership_members = [],
     warnings = [],
 }: Props) {
-    const [section, setSection] = useState<Section>(can_manage ? 'overview' : 'news');
+    const section: Section = isSectionId(sectionProp)
+        ? sectionProp
+        : can_manage
+          ? 'overview'
+          : 'news';
     const [composing, setComposing] = useState(false);
     const [composingJob, setComposingJob] = useState(false);
     const [composingOpportunity, setComposingOpportunity] = useState(false);
@@ -381,6 +395,62 @@ export default function Dashboard({
     }, []);
 
     useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('compose') !== '1') return;
+
+        const openers: Partial<Record<Section, () => void>> = {
+            news: () => {
+                focusTarget.current = 'publish';
+                setComposing(true);
+            },
+            careers: () => {
+                focusTarget.current = 'publish-job';
+                setComposingJob(true);
+            },
+            opportunities: () => {
+                focusTarget.current = 'publish-opportunity';
+                setComposingOpportunity(true);
+            },
+            blogs: () => {
+                focusTarget.current = 'publish-blog';
+                setComposingBlog(true);
+            },
+            pages: () => {
+                focusTarget.current = 'publish-page';
+                setComposingPage(true);
+            },
+            gallery: () => {
+                focusTarget.current = 'publish-gallery';
+                setComposingGallery(true);
+            },
+            hazards: () => {
+                focusTarget.current = 'publish-hazard';
+                setComposingHazard(true);
+            },
+            partners: () => {
+                focusTarget.current = 'publish-partner';
+                setComposingPartner(true);
+            },
+            directorates: () => {
+                focusTarget.current = 'publish-directorate';
+                setComposingDirectorate(true);
+            },
+            leadership: () => {
+                focusTarget.current = 'publish-leadership';
+                setComposingLeadership(true);
+            },
+            warnings: () => {
+                focusTarget.current = 'publish-warning';
+                setComposingWarning(true);
+            },
+            accounts: () => setCreatingAccount(true),
+        };
+
+        openers[section]?.();
+        router.visit(sectionPath(section), { replace: true, preserveState: true, preserveScroll: true });
+    }, [section]);
+
+    useEffect(() => {
         const target = focusTarget.current;
         focusTarget.current = null;
 
@@ -406,18 +476,21 @@ export default function Dashboard({
         }
 
         focusTarget.current = 'heading';
-        setSection(next);
+        router.visit(sectionPath(next), { preserveScroll: false });
     }
 
     function openComposer() {
-        if (composing && section === 'news') {
+        if (section !== 'news') {
+            router.visit(`${sectionPath('news')}?compose=1`);
+            return;
+        }
+        if (composing) {
             publishTitle.current?.focus();
             return;
         }
 
         focusTarget.current = 'publish';
         setComposing(true);
-        setSection('news');
     }
 
     function closeComposer() {
@@ -425,15 +498,43 @@ export default function Dashboard({
         composeButton.current?.focus();
     }
 
-    function openJobComposer() {
-        if (composingJob && section === 'careers') {
-            publishJobTitle.current?.focus();
+    function openSectionComposer(
+        target: Section,
+        alreadyOpen: boolean,
+        open: () => void,
+        focusField: () => void,
+        focusKey:
+            | 'publish-job'
+            | 'publish-opportunity'
+            | 'publish-blog'
+            | 'publish-page'
+            | 'publish-gallery'
+            | 'publish-hazard'
+            | 'publish-partner'
+            | 'publish-directorate'
+            | 'publish-leadership'
+            | 'publish-warning',
+    ) {
+        if (section !== target) {
+            router.visit(`${sectionPath(target)}?compose=1`);
             return;
         }
+        if (alreadyOpen) {
+            focusField();
+            return;
+        }
+        focusTarget.current = focusKey;
+        open();
+    }
 
-        focusTarget.current = 'publish-job';
-        setComposingJob(true);
-        setSection('careers');
+    function openJobComposer() {
+        openSectionComposer(
+            'careers',
+            composingJob,
+            () => setComposingJob(true),
+            () => publishJobTitle.current?.focus(),
+            'publish-job',
+        );
     }
 
     function closeJobComposer() {
@@ -442,14 +543,13 @@ export default function Dashboard({
     }
 
     function openOpportunityComposer() {
-        if (composingOpportunity && section === 'opportunities') {
-            publishOpportunityTitle.current?.focus();
-            return;
-        }
-
-        focusTarget.current = 'publish-opportunity';
-        setComposingOpportunity(true);
-        setSection('opportunities');
+        openSectionComposer(
+            'opportunities',
+            composingOpportunity,
+            () => setComposingOpportunity(true),
+            () => publishOpportunityTitle.current?.focus(),
+            'publish-opportunity',
+        );
     }
 
     function closeOpportunityComposer() {
@@ -458,14 +558,13 @@ export default function Dashboard({
     }
 
     function openBlogComposer() {
-        if (composingBlog && section === 'blogs') {
-            publishBlogTitle.current?.focus();
-            return;
-        }
-
-        focusTarget.current = 'publish-blog';
-        setComposingBlog(true);
-        setSection('blogs');
+        openSectionComposer(
+            'blogs',
+            composingBlog,
+            () => setComposingBlog(true),
+            () => publishBlogTitle.current?.focus(),
+            'publish-blog',
+        );
     }
 
     function closeBlogComposer() {
@@ -474,14 +573,13 @@ export default function Dashboard({
     }
 
     function openPageComposer() {
-        if (composingPage && section === 'pages') {
-            publishPageTitle.current?.focus();
-            return;
-        }
-
-        focusTarget.current = 'publish-page';
-        setComposingPage(true);
-        setSection('pages');
+        openSectionComposer(
+            'pages',
+            composingPage,
+            () => setComposingPage(true),
+            () => publishPageTitle.current?.focus(),
+            'publish-page',
+        );
     }
 
     function closePageComposer() {
@@ -490,14 +588,13 @@ export default function Dashboard({
     }
 
     function openGalleryComposer() {
-        if (composingGallery && section === 'gallery') {
-            publishGalleryTitle.current?.focus();
-            return;
-        }
-
-        focusTarget.current = 'publish-gallery';
-        setComposingGallery(true);
-        setSection('gallery');
+        openSectionComposer(
+            'gallery',
+            composingGallery,
+            () => setComposingGallery(true),
+            () => publishGalleryTitle.current?.focus(),
+            'publish-gallery',
+        );
     }
 
     function closeGalleryComposer() {
@@ -506,14 +603,13 @@ export default function Dashboard({
     }
 
     function openHazardComposer() {
-        if (composingHazard && section === 'hazards') {
-            publishHazardTitle.current?.focus();
-            return;
-        }
-
-        focusTarget.current = 'publish-hazard';
-        setComposingHazard(true);
-        setSection('hazards');
+        openSectionComposer(
+            'hazards',
+            composingHazard,
+            () => setComposingHazard(true),
+            () => publishHazardTitle.current?.focus(),
+            'publish-hazard',
+        );
     }
 
     function closeHazardComposer() {
@@ -522,13 +618,13 @@ export default function Dashboard({
     }
 
     function openPartnerComposer() {
-        if (composingPartner && section === 'partners') {
-            publishPartnerTitle.current?.focus();
-            return;
-        }
-        focusTarget.current = 'publish-partner';
-        setComposingPartner(true);
-        setSection('partners');
+        openSectionComposer(
+            'partners',
+            composingPartner,
+            () => setComposingPartner(true),
+            () => publishPartnerTitle.current?.focus(),
+            'publish-partner',
+        );
     }
 
     function closePartnerComposer() {
@@ -537,13 +633,13 @@ export default function Dashboard({
     }
 
     function openDirectorateComposer() {
-        if (composingDirectorate && section === 'directorates') {
-            publishDirectorateTitle.current?.focus();
-            return;
-        }
-        focusTarget.current = 'publish-directorate';
-        setComposingDirectorate(true);
-        setSection('directorates');
+        openSectionComposer(
+            'directorates',
+            composingDirectorate,
+            () => setComposingDirectorate(true),
+            () => publishDirectorateTitle.current?.focus(),
+            'publish-directorate',
+        );
     }
 
     function closeDirectorateComposer() {
@@ -552,13 +648,13 @@ export default function Dashboard({
     }
 
     function openLeadershipComposer() {
-        if (composingLeadership && section === 'leadership') {
-            publishLeadershipTitle.current?.focus();
-            return;
-        }
-        focusTarget.current = 'publish-leadership';
-        setComposingLeadership(true);
-        setSection('leadership');
+        openSectionComposer(
+            'leadership',
+            composingLeadership,
+            () => setComposingLeadership(true),
+            () => publishLeadershipTitle.current?.focus(),
+            'publish-leadership',
+        );
     }
 
     function closeLeadershipComposer() {
@@ -567,13 +663,13 @@ export default function Dashboard({
     }
 
     function openWarningComposer() {
-        if (composingWarning && section === 'warnings') {
-            publishWarningTitle.current?.focus();
-            return;
-        }
-        focusTarget.current = 'publish-warning';
-        setComposingWarning(true);
-        setSection('warnings');
+        openSectionComposer(
+            'warnings',
+            composingWarning,
+            () => setComposingWarning(true),
+            () => publishWarningTitle.current?.focus(),
+            'publish-warning',
+        );
     }
 
     function closeWarningComposer() {
@@ -616,18 +712,18 @@ export default function Dashboard({
 
     return (
         <div className="dashboard-workspace min-h-dvh font-sans text-andma-ink">
-            <Head title="Dashboard" />
+            <Head title={`${pageTitle} · Dashboard`} />
 
             <div className="dashboard-shell flex min-h-dvh w-full flex-col lg:flex-row">
-                {can_manage ? (
+            {can_manage ? (
                     <aside
                         className={`dashboard-rail sticky top-0 z-20 hidden h-dvh shrink-0 flex-col transition-[width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] lg:flex lg:h-auto lg:min-h-full ${
                             sidebarOpen ? 'w-60' : 'w-[4.5rem]'
                         }`}
                     >
                         <div className={`flex h-14 items-center gap-2 px-3 ${sidebarOpen ? '' : 'justify-center'}`}>
-                            <Link
-                                href="/"
+                        <Link
+                            href="/"
                                 className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-andma-brand"
                                 title="ANDMA"
                             >
@@ -637,7 +733,7 @@ export default function Dashboard({
                                         ANDMA
                                     </span>
                                 ) : null}
-                            </Link>
+                        </Link>
                             {sidebarOpen ? (
                                 <button
                                     type="button"
@@ -648,7 +744,7 @@ export default function Dashboard({
                                     <PortalIcon name="arrow" className="size-3.5 rotate-180" />
                                 </button>
                             ) : null}
-                        </div>
+                    </div>
                         <div className={`flex-1 overflow-y-auto pb-3 ${sidebarOpen ? 'px-2.5' : 'px-1.5'}`}>
                             {!sidebarOpen ? (
                                 <button
@@ -666,30 +762,30 @@ export default function Dashboard({
                                 variant="rail"
                                 collapsed={!sidebarOpen}
                             />
-                        </div>
+                    </div>
                         <div className={`border-t border-[#ebecef] p-2.5 ${sidebarOpen ? '' : 'flex justify-center'}`}>
-                            <Link
-                                href="/"
+                        <Link
+                            href="/"
                                 title="Public site"
                                 className={`flex items-center gap-2 rounded-xl text-[13px] font-medium text-andma-ink-soft transition hover:bg-white hover:text-andma-ink ${
                                     sidebarOpen ? 'min-h-9 px-2.5' : 'grid size-10 place-items-center'
                                 }`}
-                            >
+                        >
                                 <PortalIcon name="globe" className="size-4" />
                                 {sidebarOpen ? <span>Public site</span> : null}
-                            </Link>
-                        </div>
-                    </aside>
-                ) : null}
+                        </Link>
+                    </div>
+                </aside>
+            ) : null}
 
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <header
+            <div className="flex min-w-0 flex-1 flex-col">
+                <header
                         className="dashboard-topbar sticky top-0 z-30"
-                        onKeyDown={(event) => {
+                    onKeyDown={(event) => {
                             if (event.key === 'Escape') {
                                 if (menuOpen) {
-                                    setMenuOpen(false);
-                                    menuButton.current?.focus();
+                            setMenuOpen(false);
+                            menuButton.current?.focus();
                                 }
                                 if (query) setQuery('');
                             }
@@ -776,222 +872,198 @@ export default function Dashboard({
                                 <div className="ms-1 hidden items-center gap-2 border-s border-[#ebecef] ps-3 sm:flex">
                                     <span className="grid size-8 place-items-center rounded-full bg-andma-brand text-[11px] font-bold text-white">
                                         {userInitials}
-                                    </span>
+                                </span>
                                     <div className="min-w-0 leading-tight">
                                         <p className="max-w-28 truncate text-sm font-medium xl:max-w-40" title={user.name}>
-                                            {user.name}
-                                        </p>
-                                        <p className="text-[11px] text-andma-ink-soft">{roleLabel}</p>
-                                    </div>
+                                        {user.name}
+                                    </p>
+                                    <p className="text-[11px] text-andma-ink-soft">{roleLabel}</p>
                                 </div>
-                                <Form action="/logout" method="post">
-                                    {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="ms-1 h-9 rounded-lg px-2.5 text-xs font-semibold text-andma-ink-soft transition hover:bg-[#f1f2f6] hover:text-andma-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-andma-brand"
-                                        >
-                                            Sign out
-                                        </button>
-                                    )}
-                                </Form>
                             </div>
+                            <Form action="/logout" method="post">
+                                {({ processing }) => (
+                                    <button
+                                        disabled={processing}
+                                            className="dashboard-btn-secondary"
+                                    >
+                                        Sign out
+                                    </button>
+                                )}
+                            </Form>
                         </div>
-                        {can_manage && (
-                            <div
-                                id="dashboard-mobile-navigation"
-                                hidden={!menuOpen}
+                    </div>
+                    {can_manage && (
+                        <div
+                            id="dashboard-mobile-navigation"
+                            hidden={!menuOpen}
                                 className="border-t border-[#ebecef] bg-white px-3 py-3 lg:hidden"
-                            >
-                                <DashboardNavigation section={section} navigate={navigate} />
-                            </div>
-                        )}
-                    </header>
+                        >
+                            <DashboardNavigation section={section} navigate={navigate} />
+                        </div>
+                    )}
+                </header>
 
-                    <main className="dashboard-main min-w-0 flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-7 lg:py-7">
-                        <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-                            <div className="min-w-0">
-                                <p className="text-sm text-andma-ink-soft">
+                    <main className="dashboard-main min-w-0 flex-1 px-4 py-5 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div className="min-w-0">
+                            <h1
+                                ref={heading}
+                                tabIndex={-1}
+                                    className="font-display text-[1.35rem] font-semibold tracking-[-0.03em] text-andma-ink sm:text-[1.5rem]"
+                            >
+                                    {showOverview ? 'Operations dashboard' : pageTitle}
+                            </h1>
+                                <p className="mt-0.5 max-w-2xl text-[13px] text-andma-ink-soft wrap-anywhere">
                                     {showOverview ? 'Manage and track your portal' : pageIntro}
                                 </p>
-                                <h1
-                                    ref={heading}
-                                    tabIndex={-1}
-                                    className="mt-1 font-display text-[clamp(1.7rem,3vw,2.35rem)] font-semibold tracking-[-0.045em] text-andma-ink"
-                                >
-                                    {showOverview ? 'Operations dashboard' : pageTitle}
-                                </h1>
-                            </div>
+                        </div>
                             <div className="flex flex-wrap gap-2">
-                                {can_manage &&
+                        {can_manage &&
                                 !showOverview &&
-                                !showAccounts &&
-                                !showInbox &&
-                                !showCareers &&
-                                !showOpportunities &&
-                                !showBlogs &&
-                                !showPages &&
-                                !showGallery &&
-                                !showDirectorates &&
-                                !showPartners &&
-                                !showLeadership &&
+                        !showAccounts &&
+                        !showInbox &&
+                        !showCareers &&
+                        !showOpportunities &&
+                        !showBlogs &&
+                        !showPages &&
+                        !showGallery &&
+                        !showDirectorates &&
+                        !showPartners &&
+                        !showLeadership &&
                                 !showWarnings &&
                                 !showHazards ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeButton}
-                                        onClick={openComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New announcement
-                                    </button>
-                                ) : null}
-                                {showWarnings ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeWarningButton}
-                                        onClick={openWarningComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New warning
-                                    </button>
-                                ) : null}
-                                {showBlogs ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeBlogButton}
-                                        onClick={openBlogComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New blog post
-                                    </button>
-                                ) : null}
-                                {showPages ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composePageButton}
-                                        onClick={openPageComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New page
-                                    </button>
-                                ) : null}
-                                {showGallery ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeGalleryButton}
-                                        onClick={openGalleryComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New album
-                                    </button>
-                                ) : null}
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeButton}
+                                onClick={openComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New announcement
+                            </button>
+                        ) : null}
+                        {showWarnings ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeWarningButton}
+                                onClick={openWarningComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New warning
+                            </button>
+                        ) : null}
+                        {showBlogs ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeBlogButton}
+                                onClick={openBlogComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New blog post
+                            </button>
+                        ) : null}
+                        {showPages ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composePageButton}
+                                onClick={openPageComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New page
+                            </button>
+                        ) : null}
+                        {showGallery ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeGalleryButton}
+                                onClick={openGalleryComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New album
+                            </button>
+                        ) : null}
                                 {showHazards ? (
                                     <button
                                         type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
+                                        className="dashboard-btn"
                                         ref={composeHazardButton}
                                         onClick={openHazardComposer}
                                     >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
+                                        <span aria-hidden="true">+</span>
                                         New disaster type
                                     </button>
                                 ) : null}
-                                {showDirectorates ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeDirectorateButton}
-                                        onClick={openDirectorateComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New directorate
-                                    </button>
-                                ) : null}
-                                {showPartners ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composePartnerButton}
-                                        onClick={openPartnerComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New partner
-                                    </button>
-                                ) : null}
-                                {showLeadership ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeLeadershipButton}
-                                        onClick={openLeadershipComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New member
-                                    </button>
-                                ) : null}
-                                {showCareers ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeJobButton}
-                                        onClick={openJobComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New job opening
-                                    </button>
-                                ) : null}
-                                {showOpportunities ? (
-                                    <button
-                                        type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
-                                        ref={composeOpportunityButton}
-                                        onClick={openOpportunityComposer}
-                                    >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
-                                        New opportunity
-                                    </button>
-                                ) : null}
+                        {showDirectorates ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeDirectorateButton}
+                                onClick={openDirectorateComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New directorate
+                            </button>
+                        ) : null}
+                        {showPartners ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composePartnerButton}
+                                onClick={openPartnerComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New partner
+                            </button>
+                        ) : null}
+                        {showLeadership ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeLeadershipButton}
+                                onClick={openLeadershipComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New member
+                            </button>
+                        ) : null}
+                        {showCareers ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeJobButton}
+                                onClick={openJobComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New job opening
+                            </button>
+                        ) : null}
+                        {showOpportunities ? (
+                            <button
+                                type="button"
+                                        className="dashboard-btn"
+                                ref={composeOpportunityButton}
+                                onClick={openOpportunityComposer}
+                            >
+                                        <span aria-hidden="true">+</span>
+                                New opportunity
+                            </button>
+                        ) : null}
                                 {showAccounts ? (
                                     <button
                                         type="button"
-                                        className="portal-button inline-flex min-h-11 items-center gap-2"
+                                        className="dashboard-btn"
                                         onClick={() => setCreatingAccount(true)}
                                     >
-                                        <span aria-hidden="true" className="text-base leading-none">
-                                            +
-                                        </span>
+                                        <span aria-hidden="true">+</span>
                                         New user
                                     </button>
                                 ) : null}
                             </div>
-                        </div>
+                    </div>
                     {showOverview ? (
                         <Overview
                             announcements={announcements}
@@ -1121,14 +1193,9 @@ export default function Dashboard({
                         />
                     ) : showAccounts ? (
                         <>
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <h2 className="text-base font-semibold tracking-[-0.02em]">User accounts</h2>
-                                <StatusPill>
-                                    {accounts.length} {accounts.length === 1 ? 'account' : 'accounts'}
-                                </StatusPill>
-                            </div>
+                            <PanelHeader title="User accounts" count={accounts.length} />
                             <DataTable columns={['Name', 'Email', 'Role', '']} empty="No accounts yet.">
-                                {accounts.map((account) => (
+                                    {accounts.map((account) => (
                                     <tr key={account.id}>
                                         <td className="font-medium whitespace-nowrap">{account.name}</td>
                                         <td className="break-all text-andma-ink-soft">{account.email}</td>
@@ -1164,12 +1231,12 @@ export default function Dashboard({
                                                                 <option value="member">Member</option>
                                                                 <option value="staff">Staff</option>
                                                             </select>
-                                                            <button
-                                                                className="rounded-full bg-andma-ink px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50"
-                                                                disabled={processing || !isDirty}
-                                                            >
-                                                                Save
-                                                            </button>
+                                                                <button
+                                                                    className="dashboard-btn"
+                                                                    disabled={processing || !isDirty}
+                                                                >
+                                                                    Save
+                                                                </button>
                                                             {errors.role && (
                                                                 <span role="alert" className="text-xs text-andma-red">
                                                                     {errors.role}
@@ -1197,6 +1264,8 @@ export default function Dashboard({
                                 onClose={() => setCreatingAccount(false)}
                             >
                                 <Form
+                                    noValidate
+                                    options={{ preserveScroll: true }}
                                     action="/accounts"
                                     method="post"
                                     className="portal-form"
@@ -1204,11 +1273,18 @@ export default function Dashboard({
                                     resetOnError={['password']}
                                     onSuccess={() => setCreatingAccount(false)}
                                 >
-                                    {({ errors, processing, recentlySuccessful }) => (
+                                    {({ errors, hasErrors, processing, recentlySuccessful }) => (
                                         <>
+                                            <FormErrorBanner show={hasErrors} />
                                             <label>
                                                 Name
-                                                <input name="name" autoComplete="off" maxLength={120} required />
+                                                <input
+                                                    name="name"
+                                                    autoComplete="off"
+                                                    maxLength={120}
+                                                    required
+                                                    aria-invalid={Boolean(errors.name)}
+                                                />
                                                 {errors.name && <span role="alert">{errors.name}</span>}
                                             </label>
                                             <label>
@@ -1219,6 +1295,7 @@ export default function Dashboard({
                                                     autoComplete="off"
                                                     maxLength={255}
                                                     required
+                                                    aria-invalid={Boolean(errors.email)}
                                                 />
                                                 {errors.email && <span role="alert">{errors.email}</span>}
                                             </label>
@@ -1230,18 +1307,25 @@ export default function Dashboard({
                                                     autoComplete="new-password"
                                                     minLength={12}
                                                     required
+                                                    aria-invalid={Boolean(errors.password)}
                                                 />
-                                                {errors.password && <span role="alert">{errors.password}</span>}
+                                                {errors.password ? (
+                                                    <span role="alert">{errors.password}</span>
+                                                ) : (
+                                                    <span className="text-[11px] font-medium text-andma-ink-soft">
+                                                        At least 12 characters.
+                                                    </span>
+                                                )}
                                             </label>
                                             <RoleSelect role="member" label="Role" />
                                             {errors.role && <p role="alert">{errors.role}</p>}
                                             <div className="flex items-center gap-4">
-                                                <button className="portal-button" disabled={processing}>
+                                                <button className="dashboard-btn" disabled={processing}>
                                                     Create user
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    className="text-sm font-semibold hover:underline"
+                                                    className="dashboard-btn-secondary"
                                                     onClick={() => setCreatingAccount(false)}
                                                 >
                                                     Cancel
@@ -1253,14 +1337,9 @@ export default function Dashboard({
                                 </Form>
                             </Modal>
                         </>
-                    ) : (
-                        <>
-                            <div className="mb-4 flex items-center justify-between gap-3">
-                                <h2 className="text-base font-semibold tracking-[-0.02em]">Published updates</h2>
-                                <StatusPill>
-                                    {announcements.length} {announcements.length === 1 ? 'update' : 'updates'}
-                                </StatusPill>
-                            </div>
+                            ) : (
+                                <>
+                            <PanelHeader title="Published updates" count={announcements.length} />
                             <DataTable
                                 columns={can_manage ? ['Title', 'Audience', 'Message', ''] : ['Title', 'Audience', 'Message']}
                                 empty="No announcements yet."
@@ -1278,20 +1357,15 @@ export default function Dashboard({
                                             <td>
                                                 <TableActions>
                                                     <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
-                                                    <Form
+                                        <Form
                                                         action={`/announcement-listings/${item.id}`}
-                                                        method="delete"
-                                                        onBefore={() => window.confirm(`Delete “${item.title}”?`)}
-                                                    >
-                                                        {({ processing }) => (
-                                                            <button
-                                                                disabled={processing}
-                                                                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                                            >
-                                                                Delete
-                                                            </button>
-                                                        )}
-                                                    </Form>
+                                            method="delete"
+                                            onBefore={() => window.confirm(`Delete “${item.title}”?`)}
+                                        >
+                                            {({ processing }) => (
+                                                            <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
+                                            )}
+                                        </Form>
                                                 </TableActions>
                                             </td>
                                         ) : null}
@@ -1317,8 +1391,8 @@ export default function Dashboard({
                                     </Modal>
                                 </>
                             ) : null}
-                        </>
-                    )}
+                                </>
+                            )}
                 </main>
                 </div>
             </div>

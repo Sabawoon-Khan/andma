@@ -338,9 +338,9 @@ export default function Overview({
 
     return (
         <div className="dashboard-bento grid gap-4 xl:grid-cols-[minmax(17rem,22rem)_minmax(0,1fr)_minmax(16rem,20rem)] xl:items-start">
-            <section className="dashboard-soft-card flex flex-col gap-4 p-5">
+            <section className="dashboard-soft-card flex flex-col gap-3 p-4">
                 <div className="flex items-center justify-between gap-3">
-                    <h2 className="text-lg font-semibold tracking-[-0.03em]">Priority queue</h2>
+                    <h2 className="text-[0.95rem] font-semibold tracking-[-0.02em]">Priority queue</h2>
                     <button
                         type="button"
                         onClick={openWarnings}
@@ -591,7 +591,7 @@ export default function Overview({
                         <button
                             type="button"
                             onClick={openWarnings}
-                            className="text-xs font-semibold text-andma-brand hover:underline"
+                            className="dash-action dash-action-brand"
                         >
                             See all
                         </button>
@@ -634,7 +634,7 @@ export default function Overview({
                         <button
                             type="button"
                             onClick={openInbox}
-                            className="text-xs font-semibold text-andma-brand hover:underline"
+                            className="dash-action dash-action-brand"
                         >
                             Inbox
                         </button>
@@ -663,7 +663,7 @@ export default function Overview({
                                     <button
                                         type="button"
                                         onClick={openInbox}
-                                        className="shrink-0 rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-andma-ink transition hover:bg-andma-ink hover:text-white"
+                                        className="dash-action dash-action-brand"
                                     >
                                         Check
                                     </button>

@@ -199,6 +199,12 @@ function buildMegaMenus(locale: LocaleCode, ui: UiCopy): MegaMenu[] {
                             icon: icons.warning,
                         },
                         {
+                            href: portalHref('incidents'),
+                            label: ui.incidents,
+                            desc: t('navSubIncidents'),
+                            icon: icons.overview,
+                        },
+                        {
                             href: portalHref('risk'),
                             label: t('risk'),
                             desc: t('navSubRisk'),

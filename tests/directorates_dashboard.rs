@@ -26,7 +26,7 @@ async fn an_admin_can_publish_edit_and_delete_directorates(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/directorates");
 
     let directorate = Directorate::first_where(Directorate::slug.eq("planning"))
         .await?
@@ -44,7 +44,7 @@ async fn an_admin_can_publish_edit_and_delete_directorates(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/directorates");
 
     app.assert_database_has(
         "directorates",
@@ -59,7 +59,7 @@ async fn an_admin_can_publish_edit_and_delete_directorates(
     app.delete(&format!("/directorate-listings/{}", directorate.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/directorates");
 
     app.assert_database_missing("directorates", json!({ "id": directorate.id }))
         .await;

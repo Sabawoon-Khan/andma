@@ -74,13 +74,13 @@ async fn an_admin_can_publish_edit_and_delete_job_openings(app: Application) -> 
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/careers");
 
     let opening = JobOpening::first_where(JobOpening::slug.eq("gis-specialist"))
         .await?
         .unwrap();
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -103,7 +103,7 @@ async fn an_admin_can_publish_edit_and_delete_job_openings(app: Application) -> 
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/careers");
 
     app.assert_database_has(
         "job_openings",
@@ -125,7 +125,7 @@ async fn an_admin_can_publish_edit_and_delete_job_openings(app: Application) -> 
     app.delete(&url)
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/careers");
     app.assert_database_missing("job_openings", json!({ "id": opening.id }))
         .await;
 

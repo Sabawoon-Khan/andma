@@ -70,9 +70,9 @@ async fn an_admin_can_publish_edit_and_delete_blog_posts(app: Application) -> la
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/blogs");
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -96,7 +96,7 @@ async fn an_admin_can_publish_edit_and_delete_blog_posts(app: Application) -> la
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/blogs");
 
     app.assert_database_has(
         "blog_posts",
@@ -117,7 +117,7 @@ async fn an_admin_can_publish_edit_and_delete_blog_posts(app: Application) -> la
     app.delete(&format!("/blog-posts/{}", post.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/blogs");
 
     app.assert_database_missing("blog_posts", json!({ "id": post.id }))
         .await;

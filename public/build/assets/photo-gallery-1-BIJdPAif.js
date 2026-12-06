@@ -1,0 +1,1 @@
+var e=`/build/assets/photo-field-1-Cn8nFqGb.jpg`;export{e as t};

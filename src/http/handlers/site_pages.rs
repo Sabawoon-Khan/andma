@@ -79,7 +79,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewSitePage>) -> laravel::Result<Redirect> {
     create!(SitePage { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/pages"))
 }
 
 pub async fn update(
@@ -87,7 +87,7 @@ pub async fn update(
     Valid(input): Valid<SitePageInput>,
 ) -> laravel::Result<Redirect> {
     update!(site_page { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/pages"))
 }
 
 pub async fn destroy(
@@ -97,5 +97,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     site_page.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/pages"))
 }

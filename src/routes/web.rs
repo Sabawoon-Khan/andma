@@ -4,9 +4,9 @@ use laravel::prelude::*;
 
 use crate::http::handlers::{
     accounts, announcements, blog_posts, careers, catalog_board, contact_messages, dashboard,
-    directorates, disaster_reports, gallery, hazards, home, job_openings, leadership, locale, news,
-    opportunities, partners, public_library, public_portal, search, session, site_pages,
-    volunteer_applications, volunteers, warnings,
+    directorates, disaster_reports, gallery, hazards, home, incidents, job_openings, leadership,
+    locale, news, opportunities, partners, public_library, public_portal, search, session,
+    site_pages, volunteer_applications, volunteers, warnings,
 };
 
 pub fn routes(route: &mut Router) {
@@ -61,6 +61,7 @@ pub fn routes(route: &mut Router) {
     route.get("/partners", partners::index);
     route.get("/partners/{slug}", partners::show);
     route.get("/volunteers", volunteers::index);
+    route.get("/incidents", incidents::index);
     route.get("/warnings", warnings::index);
     route.get("/warnings/{slug}", warnings::show);
     route.post("/contacts/messages", contact_messages::store);
@@ -81,7 +82,8 @@ pub fn routes(route: &mut Router) {
     });
 
     route.middleware(Authenticate).group(|route| {
-        route.get("/dashboard", dashboard::show);
+        route.get("/dashboard", dashboard::home);
+        route.get("/dashboard/{section}", dashboard::show);
         route.post("/logout", session::destroy);
         route.post("/announcement-listings", announcements::store);
         route.put("/announcement-listings/{announcement}", announcements::update);

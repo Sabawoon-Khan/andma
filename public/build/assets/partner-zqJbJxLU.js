@@ -1,0 +1,1 @@
+function e(e){return`/partners/${e}`}function t(e,t){return t===`dr`?e.name_dr:t===`ps`?e.name_ps:e.name_en}function n(e,t){return t===`dr`?e.focus_dr:t===`ps`?e.focus_ps:e.focus_en}function r(e,t){return t===`dr`?e.summary_dr:t===`ps`?e.summary_ps:e.summary_en}function i(e,t){return t===`dr`?e.body_dr:t===`ps`?e.body_ps:e.body_en}export{r as a,t as i,n,e as r,i as t};

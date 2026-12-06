@@ -69,7 +69,7 @@ pub struct NewLeadershipMember {
 
 pub async fn store(Valid(input): Valid<NewLeadershipMember>) -> laravel::Result<Redirect> {
     create!(LeadershipMember { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/leadership"))
 }
 
 pub async fn update(
@@ -77,7 +77,7 @@ pub async fn update(
     Valid(input): Valid<LeadershipMemberInput>,
 ) -> laravel::Result<Redirect> {
     update!(leadership_member { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/leadership"))
 }
 
 pub async fn destroy(
@@ -87,5 +87,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     leadership_member.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/leadership"))
 }

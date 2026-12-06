@@ -1,0 +1,1 @@
+import{n as e,t}from"./andma-logo-nav-G106ftYR.js";var n=e();function r({className:e}){return(0,n.jsx)(`img`,{src:t,alt:``,width:512,height:512,className:e})}export{r as t};

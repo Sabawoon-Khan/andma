@@ -97,9 +97,9 @@ async fn an_admin_can_publish_edit_and_delete_gallery_albums(app: Application) -
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/gallery");
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -119,7 +119,7 @@ async fn an_admin_can_publish_edit_and_delete_gallery_albums(app: Application) -
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/gallery");
 
     app.get("/gallery/emergency-ops")
         .await
@@ -143,7 +143,7 @@ async fn an_admin_can_publish_edit_and_delete_gallery_albums(app: Application) -
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/gallery");
 
     app.assert_database_has(
         "gallery_albums",
@@ -158,12 +158,12 @@ async fn an_admin_can_publish_edit_and_delete_gallery_albums(app: Application) -
     app.delete(&format!("/gallery-photos/{}", photo.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/gallery");
 
     app.delete(&format!("/gallery-albums/{}", album.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/gallery");
 
     app.assert_database_missing("gallery_albums", json!({ "id": album.id }))
         .await;

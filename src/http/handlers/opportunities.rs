@@ -104,7 +104,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewOpportunity>) -> laravel::Result<Redirect> {
     create!(Opportunity { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/opportunities"))
 }
 
 pub async fn update(
@@ -112,7 +112,7 @@ pub async fn update(
     Valid(input): Valid<OpportunityInput>,
 ) -> laravel::Result<Redirect> {
     update!(opportunity { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/opportunities"))
 }
 
 pub async fn destroy(
@@ -122,5 +122,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     opportunity.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/opportunities"))
 }

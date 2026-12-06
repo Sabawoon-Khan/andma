@@ -10,6 +10,7 @@ pub mod disaster_reports;
 pub mod gallery;
 pub mod hazards;
 pub mod home;
+pub mod incidents;
 pub mod job_openings;
 pub mod leadership;
 pub mod locale;

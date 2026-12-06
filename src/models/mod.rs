@@ -2,6 +2,7 @@ mod announcement;
 mod blog_post;
 mod contact_message;
 mod directorate;
+mod disaster_incident;
 mod disaster_publication;
 mod disaster_report;
 mod disaster_type;
@@ -20,6 +21,9 @@ pub use announcement::Announcement;
 pub use blog_post::{BlogPost, BlogPostFactory};
 pub use contact_message::ContactMessage;
 pub use directorate::{Directorate, DirectorateFactory, DirectorateKind};
+pub use disaster_incident::{
+    DisasterIncident, DisasterIncidentFactory, IncidentHazardType, IncidentStatus,
+};
 pub use disaster_publication::{DisasterPublication, DisasterPublicationFactory};
 pub use disaster_report::DisasterReport;
 pub use disaster_type::{DisasterType, DisasterTypeFactory};

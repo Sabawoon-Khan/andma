@@ -16,7 +16,7 @@ pub struct AnnouncementInput {
 
 pub async fn store(Valid(input): Valid<AnnouncementInput>) -> laravel::Result<Redirect> {
     create!(Announcement { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/news"))
 }
 
 pub async fn update(
@@ -24,7 +24,7 @@ pub async fn update(
     Valid(input): Valid<AnnouncementInput>,
 ) -> laravel::Result<Redirect> {
     update!(announcement { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/news"))
 }
 
 pub async fn destroy(
@@ -34,5 +34,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     announcement.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/news"))
 }

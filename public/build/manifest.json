@@ -1,0 +1,994 @@
+{
+  "_AfghanistanHazardMap-Dl-v9dgw.js": {
+    "file": "assets/AfghanistanHazardMap-Dl-v9dgw.js",
+    "name": "AfghanistanHazardMap",
+    "imports": [
+      "_andma-logo-nav-G106ftYR.js",
+      "_afghanistan-provinces-DCtUi7-5.js"
+    ],
+    "assets": [
+      "assets/mountains-afg-Cnm7y4CQ.jpg"
+    ]
+  },
+  "_AndmaLogo-BbfzmVcC.js": {
+    "file": "assets/AndmaLogo-BbfzmVcC.js",
+    "name": "AndmaLogo",
+    "imports": [
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_CareersIcon-BurAn5Uw.js": {
+    "file": "assets/CareersIcon-BurAn5Uw.js",
+    "name": "CareersIcon",
+    "imports": [
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_CatalogBoard-BSQVJDuX.js": {
+    "file": "assets/CatalogBoard-BSQVJDuX.js",
+    "name": "CatalogBoard",
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_news-Co-VV5YC.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_GetInTouchBand-Bw_6Nt3A.js": {
+    "file": "assets/GetInTouchBand-Bw_6Nt3A.js",
+    "name": "GetInTouchBand",
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_photo-gallery-1-BIJdPAif.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ],
+    "assets": [
+      "assets/hero-maze-pattern-top-DJ6XCRL7.png",
+      "assets/hero-maze-pattern-D_CPOJ1-.png",
+      "assets/cta-side-lattice-DxBVPSGV.png",
+      "assets/cta-mesh-ribbon-BjbyMIOd.png",
+      "assets/banner-andma-Cz2PlUMZ.jpg",
+      "assets/banner-eoc-ClGnGFGh.jpg",
+      "assets/banner-mine-Ci65b95M.jpg",
+      "assets/banner-portal-tSXv7wnq.jpg",
+      "assets/hero-andma-building-u1upM2px.jpg",
+      "assets/hero-eoc-ops-CWm_wzmJ.jpg",
+      "assets/hero-mine-field-BKsjGQFS.jpg",
+      "assets/photo-hq-BxM8V1F-.jpg",
+      "assets/photo-news-2-DVcB-h1a.jpg",
+      "assets/andma-field-D8ojw5Ft.jpg",
+      "assets/photo-gallery-2-kOTfRBdo.jpg",
+      "assets/photo-call-center-BY3tr-GT.webp",
+      "assets/andma-mark-DGOt0p3s.png"
+    ]
+  },
+  "_HeroAlertMap-DF1p90L3.js": {
+    "file": "assets/HeroAlertMap-DF1p90L3.js",
+    "name": "HeroAlertMap",
+    "imports": [
+      "_afghanistan-provinces-DCtUi7-5.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_LibraryLink-DU46b9gB.js": {
+    "file": "assets/LibraryLink-DU46b9gB.js",
+    "name": "LibraryLink",
+    "imports": [
+      "resources/js/app.tsx",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_MinisterMessage-FLN0im76.js": {
+    "file": "assets/MinisterMessage-FLN0im76.js",
+    "name": "MinisterMessage",
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_PortalHero-KBvS91PR.js": {
+    "file": "assets/PortalHero-KBvS91PR.js",
+    "name": "PortalHero",
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_AfghanistanHazardMap-Dl-v9dgw.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_theme-CG7Gygdu.js"
+    ],
+    "assets": [
+      "assets/herat-landscape-B9IBSBZq.jpg",
+      "assets/panjshir-CQdyJenj.jpg"
+    ]
+  },
+  "_PublicLayout-C3Vf6Rcw.js": {
+    "file": "assets/PublicLayout-C3Vf6Rcw.js",
+    "name": "PublicLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_andma-logo-nav-G106ftYR.js",
+      "_theme-CG7Gygdu.js"
+    ],
+    "assets": [
+      "assets/andma-hero-band-e-amir-Btk7UW9P.jpg",
+      "assets/andma-hero-herat-citadel-CJ2f3qPE.jpg",
+      "assets/andma-hero-hindu-kush-CRWqcJZ3.jpg",
+      "assets/andma-hero-storm-risk-D3q6Etd_.jpg"
+    ]
+  },
+  "_ThemeToggle-DKYU3Pe8.js": {
+    "file": "assets/ThemeToggle-DKYU3Pe8.js",
+    "name": "ThemeToggle",
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_WarningsSvgMap-CdcXpl0_.js": {
+    "file": "assets/WarningsSvgMap-CdcXpl0_.js",
+    "name": "WarningsSvgMap",
+    "imports": [
+      "resources/js/app.tsx",
+      "_afghanistan-provinces-DCtUi7-5.js",
+      "_warning-H0wfTIGx.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_afghanistan-provinces-DCtUi7-5.js": {
+    "file": "assets/afghanistan-provinces-DCtUi7-5.js",
+    "name": "afghanistan-provinces"
+  },
+  "_andma-logo-nav-G106ftYR.js": {
+    "file": "assets/andma-logo-nav-G106ftYR.js",
+    "name": "andma-logo-nav",
+    "imports": [
+      "resources/js/app.tsx"
+    ],
+    "assets": [
+      "assets/andma-logo-nav-DdmKRBVq.png"
+    ]
+  },
+  "_career-D7OnN8hB.js": {
+    "file": "assets/career-D7OnN8hB.js",
+    "name": "career",
+    "imports": [
+      "_PublicLayout-C3Vf6Rcw.js"
+    ]
+  },
+  "_directorate-visuals-DXbWsmoD.js": {
+    "file": "assets/directorate-visuals-DXbWsmoD.js",
+    "name": "directorate-visuals",
+    "imports": [
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_PortalHero-KBvS91PR.js",
+      "_AfghanistanHazardMap-Dl-v9dgw.js",
+      "_photo-field-1-BIJdPAif.js"
+    ],
+    "assets": [
+      "assets/andma-hero-valley-preparedness-DmCtCQPq.jpg",
+      "assets/photo-eoc-fTTuPC-s.jpg",
+      "assets/photo-mine-1-COihMP-e.jpg",
+      "assets/photo-2026-1-DHvsal8N.jpg",
+      "assets/photo-2026-2-CYQp5Kc9.jpg",
+      "assets/photo-2026-3-Be6kmVLO.jpg",
+      "assets/photo-2026-4-2pNi71-w.jpg",
+      "assets/photo-2026-5-C4PDizR-.jpg",
+      "assets/photo-aid-1-DbsRiI44.jpg",
+      "assets/photo-aid-3-DHeYf9st.jpg",
+      "assets/photo-aid-4-83AZ3h21.jpg",
+      "assets/photo-field-2-DEIyjwCe.jpg",
+      "assets/photo-field-3-B3eqoxTp.jpg",
+      "assets/photo-field-4-DZq_IZEN.jpg"
+    ]
+  },
+  "_hazard-C-kSSQEL.js": {
+    "file": "assets/hazard-C-kSSQEL.js",
+    "name": "hazard",
+    "imports": [
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_photo-field-1-BIJdPAif.js"
+    ],
+    "assets": [
+      "assets/modern-hero-storm-ClezXFM8.jpg",
+      "assets/modern-hero-lakes-BFY9LWPD.jpg",
+      "assets/modern-hero-mountains-DU4khORU.jpg",
+      "assets/modern-hero-herat-DBabHiLe.jpg",
+      "assets/modern-hero-valley-gOkOFp0H.jpg"
+    ]
+  },
+  "_leaflet-1DTFk8zz.css": {
+    "file": "assets/leaflet-1DTFk8zz.css",
+    "src": "_leaflet-1DTFk8zz.css"
+  },
+  "_leaflet-BSDh4zsS.js": {
+    "file": "assets/leaflet-BSDh4zsS.js",
+    "name": "leaflet",
+    "imports": [
+      "resources/js/app.tsx"
+    ],
+    "css": [
+      "assets/leaflet-1DTFk8zz.css"
+    ],
+    "assets": [
+      "assets/layers-BWBAp2CZ.png",
+      "assets/layers-2x-Bpkbi35X.png",
+      "assets/marker-icon-hN30_KVU.png"
+    ]
+  },
+  "_news-Co-VV5YC.js": {
+    "file": "assets/news-Co-VV5YC.js",
+    "name": "news",
+    "imports": [
+      "_GetInTouchBand-Bw_6Nt3A.js"
+    ]
+  },
+  "_opportunity-CtXcWXes.js": {
+    "file": "assets/opportunity-CtXcWXes.js",
+    "name": "opportunity"
+  },
+  "_partner-zqJbJxLU.js": {
+    "file": "assets/partner-zqJbJxLU.js",
+    "name": "partner"
+  },
+  "_photo-field-1-BIJdPAif.js": {
+    "file": "assets/photo-field-1-BIJdPAif.js",
+    "name": "photo-field-1",
+    "assets": [
+      "assets/photo-field-1-Cn8nFqGb.jpg"
+    ]
+  },
+  "_photo-gallery-1-BIJdPAif.js": {
+    "file": "assets/photo-gallery-1-BIJdPAif.js",
+    "name": "photo-gallery-1",
+    "assets": [
+      "assets/photo-field-1-Cn8nFqGb.jpg"
+    ]
+  },
+  "_theme-CG7Gygdu.js": {
+    "file": "assets/theme-CG7Gygdu.js",
+    "name": "theme",
+    "imports": [
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "_warning-H0wfTIGx.js": {
+    "file": "assets/warning-H0wfTIGx.js",
+    "name": "warning"
+  },
+  "node_modules/leaflet/dist/images/layers-2x.png": {
+    "file": "assets/layers-2x-Bpkbi35X.png",
+    "src": "node_modules/leaflet/dist/images/layers-2x.png"
+  },
+  "node_modules/leaflet/dist/images/layers.png": {
+    "file": "assets/layers-BWBAp2CZ.png",
+    "src": "node_modules/leaflet/dist/images/layers.png"
+  },
+  "node_modules/leaflet/dist/images/marker-icon.png": {
+    "file": "assets/marker-icon-hN30_KVU.png",
+    "src": "node_modules/leaflet/dist/images/marker-icon.png"
+  },
+  "resources/images/andma-hero-band-e-amir.jpg": {
+    "file": "assets/andma-hero-band-e-amir-Btk7UW9P.jpg",
+    "src": "resources/images/andma-hero-band-e-amir.jpg"
+  },
+  "resources/images/andma-hero-herat-citadel.jpg": {
+    "file": "assets/andma-hero-herat-citadel-CJ2f3qPE.jpg",
+    "src": "resources/images/andma-hero-herat-citadel.jpg"
+  },
+  "resources/images/andma-hero-hindu-kush.jpg": {
+    "file": "assets/andma-hero-hindu-kush-CRWqcJZ3.jpg",
+    "src": "resources/images/andma-hero-hindu-kush.jpg"
+  },
+  "resources/images/andma-hero-storm-risk.jpg": {
+    "file": "assets/andma-hero-storm-risk-D3q6Etd_.jpg",
+    "src": "resources/images/andma-hero-storm-risk.jpg"
+  },
+  "resources/images/andma-hero-valley-preparedness.jpg": {
+    "file": "assets/andma-hero-valley-preparedness-DmCtCQPq.jpg",
+    "src": "resources/images/andma-hero-valley-preparedness.jpg"
+  },
+  "resources/images/andma-web/andma-logo-nav.png": {
+    "file": "assets/andma-logo-nav-DdmKRBVq.png",
+    "src": "resources/images/andma-web/andma-logo-nav.png"
+  },
+  "resources/images/andma-web/andma-mark.png": {
+    "file": "assets/andma-mark-DGOt0p3s.png",
+    "src": "resources/images/andma-web/andma-mark.png"
+  },
+  "resources/images/andma-web/banner-andma.jpg": {
+    "file": "assets/banner-andma-Cz2PlUMZ.jpg",
+    "src": "resources/images/andma-web/banner-andma.jpg"
+  },
+  "resources/images/andma-web/banner-eoc.jpg": {
+    "file": "assets/banner-eoc-ClGnGFGh.jpg",
+    "src": "resources/images/andma-web/banner-eoc.jpg"
+  },
+  "resources/images/andma-web/banner-mine.jpg": {
+    "file": "assets/banner-mine-Ci65b95M.jpg",
+    "src": "resources/images/andma-web/banner-mine.jpg"
+  },
+  "resources/images/andma-web/banner-portal.jpg": {
+    "file": "assets/banner-portal-tSXv7wnq.jpg",
+    "src": "resources/images/andma-web/banner-portal.jpg"
+  },
+  "resources/images/andma-web/hero-andma-building.jpg": {
+    "file": "assets/hero-andma-building-u1upM2px.jpg",
+    "src": "resources/images/andma-web/hero-andma-building.jpg"
+  },
+  "resources/images/andma-web/hero-eoc-ops.jpg": {
+    "file": "assets/hero-eoc-ops-CWm_wzmJ.jpg",
+    "src": "resources/images/andma-web/hero-eoc-ops.jpg"
+  },
+  "resources/images/andma-web/hero-mine-field.jpg": {
+    "file": "assets/hero-mine-field-BKsjGQFS.jpg",
+    "src": "resources/images/andma-web/hero-mine-field.jpg"
+  },
+  "resources/images/andma-web/photo-2026-1.jpg": {
+    "file": "assets/photo-2026-1-DHvsal8N.jpg",
+    "src": "resources/images/andma-web/photo-2026-1.jpg"
+  },
+  "resources/images/andma-web/photo-2026-2.jpg": {
+    "file": "assets/photo-2026-2-CYQp5Kc9.jpg",
+    "src": "resources/images/andma-web/photo-2026-2.jpg"
+  },
+  "resources/images/andma-web/photo-2026-3.jpg": {
+    "file": "assets/photo-2026-3-Be6kmVLO.jpg",
+    "src": "resources/images/andma-web/photo-2026-3.jpg"
+  },
+  "resources/images/andma-web/photo-2026-4.jpg": {
+    "file": "assets/photo-2026-4-2pNi71-w.jpg",
+    "src": "resources/images/andma-web/photo-2026-4.jpg"
+  },
+  "resources/images/andma-web/photo-2026-5.jpg": {
+    "file": "assets/photo-2026-5-C4PDizR-.jpg",
+    "src": "resources/images/andma-web/photo-2026-5.jpg"
+  },
+  "resources/images/andma-web/photo-aid-1.jpg": {
+    "file": "assets/photo-aid-1-DbsRiI44.jpg",
+    "src": "resources/images/andma-web/photo-aid-1.jpg"
+  },
+  "resources/images/andma-web/photo-aid-3.jpg": {
+    "file": "assets/photo-aid-3-DHeYf9st.jpg",
+    "src": "resources/images/andma-web/photo-aid-3.jpg"
+  },
+  "resources/images/andma-web/photo-aid-4.jpg": {
+    "file": "assets/photo-aid-4-83AZ3h21.jpg",
+    "src": "resources/images/andma-web/photo-aid-4.jpg"
+  },
+  "resources/images/andma-web/photo-call-center.webp": {
+    "file": "assets/photo-call-center-BY3tr-GT.webp",
+    "src": "resources/images/andma-web/photo-call-center.webp"
+  },
+  "resources/images/andma-web/photo-eoc.jpg": {
+    "file": "assets/photo-eoc-fTTuPC-s.jpg",
+    "src": "resources/images/andma-web/photo-eoc.jpg"
+  },
+  "resources/images/andma-web/photo-field-1.jpg": {
+    "file": "assets/photo-field-1-Cn8nFqGb.jpg",
+    "src": "resources/images/andma-web/photo-field-1.jpg"
+  },
+  "resources/images/andma-web/photo-field-2.jpg": {
+    "file": "assets/photo-field-2-DEIyjwCe.jpg",
+    "src": "resources/images/andma-web/photo-field-2.jpg"
+  },
+  "resources/images/andma-web/photo-field-3.jpg": {
+    "file": "assets/photo-field-3-B3eqoxTp.jpg",
+    "src": "resources/images/andma-web/photo-field-3.jpg"
+  },
+  "resources/images/andma-web/photo-field-4.jpg": {
+    "file": "assets/photo-field-4-DZq_IZEN.jpg",
+    "src": "resources/images/andma-web/photo-field-4.jpg"
+  },
+  "resources/images/andma-web/photo-gallery-1.jpg": {
+    "file": "assets/photo-field-1-Cn8nFqGb.jpg",
+    "src": "resources/images/andma-web/photo-field-1.jpg"
+  },
+  "resources/images/andma-web/photo-gallery-2.jpg": {
+    "file": "assets/photo-gallery-2-kOTfRBdo.jpg",
+    "src": "resources/images/andma-web/photo-gallery-2.jpg"
+  },
+  "resources/images/andma-web/photo-hq.jpg": {
+    "file": "assets/photo-hq-BxM8V1F-.jpg",
+    "src": "resources/images/andma-web/photo-hq.jpg"
+  },
+  "resources/images/andma-web/photo-mine-1.jpg": {
+    "file": "assets/photo-mine-1-COihMP-e.jpg",
+    "src": "resources/images/andma-web/photo-mine-1.jpg"
+  },
+  "resources/images/andma-web/photo-news-2.jpg": {
+    "file": "assets/photo-news-2-DVcB-h1a.jpg",
+    "src": "resources/images/andma-web/photo-news-2.jpg"
+  },
+  "resources/images/andma-web/photo-news-3.jpg": {
+    "file": "assets/andma-field-D8ojw5Ft.jpg",
+    "src": "resources/images/andma-web/photo-news-3.jpg"
+  },
+  "resources/images/digetra/cta-mesh-ribbon.png": {
+    "file": "assets/cta-mesh-ribbon-BjbyMIOd.png",
+    "src": "resources/images/digetra/cta-mesh-ribbon.png"
+  },
+  "resources/images/digetra/cta-side-lattice.png": {
+    "file": "assets/cta-side-lattice-DxBVPSGV.png",
+    "src": "resources/images/digetra/cta-side-lattice.png"
+  },
+  "resources/images/digetra/hero-maze-pattern-top.png": {
+    "file": "assets/hero-maze-pattern-top-DJ6XCRL7.png",
+    "src": "resources/images/digetra/hero-maze-pattern-top.png"
+  },
+  "resources/images/digetra/hero-maze-pattern.png": {
+    "file": "assets/hero-maze-pattern-D_CPOJ1-.png",
+    "src": "resources/images/digetra/hero-maze-pattern.png"
+  },
+  "resources/images/modern/modern-hero-herat.jpg": {
+    "file": "assets/modern-hero-herat-DBabHiLe.jpg",
+    "src": "resources/images/modern/modern-hero-herat.jpg"
+  },
+  "resources/images/modern/modern-hero-lakes.jpg": {
+    "file": "assets/modern-hero-lakes-BFY9LWPD.jpg",
+    "src": "resources/images/modern/modern-hero-lakes.jpg"
+  },
+  "resources/images/modern/modern-hero-mountains.jpg": {
+    "file": "assets/modern-hero-mountains-DU4khORU.jpg",
+    "src": "resources/images/modern/modern-hero-mountains.jpg"
+  },
+  "resources/images/modern/modern-hero-storm.jpg": {
+    "file": "assets/modern-hero-storm-ClezXFM8.jpg",
+    "src": "resources/images/modern/modern-hero-storm.jpg"
+  },
+  "resources/images/modern/modern-hero-valley.jpg": {
+    "file": "assets/modern-hero-valley-gOkOFp0H.jpg",
+    "src": "resources/images/modern/modern-hero-valley.jpg"
+  },
+  "resources/images/sky.webp": {
+    "file": "assets/sky-BTTfQZfb.webp",
+    "src": "resources/images/sky.webp"
+  },
+  "resources/images/slides/real/andma-field.jpg": {
+    "file": "assets/andma-field-D8ojw5Ft.jpg",
+    "src": "resources/images/andma-web/photo-news-3.jpg"
+  },
+  "resources/images/slides/real/herat-landscape.jpg": {
+    "file": "assets/herat-landscape-B9IBSBZq.jpg",
+    "src": "resources/images/slides/real/herat-landscape.jpg"
+  },
+  "resources/images/slides/real/mountains-afg.jpg": {
+    "file": "assets/mountains-afg-Cnm7y4CQ.jpg",
+    "src": "resources/images/slides/real/mountains-afg.jpg"
+  },
+  "resources/images/slides/real/panjshir.jpg": {
+    "file": "assets/panjshir-CQdyJenj.jpg",
+    "src": "resources/images/slides/real/panjshir.jpg"
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-Dmkwyzv7.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/pages/About.tsx",
+      "resources/js/pages/Announcements.tsx",
+      "resources/js/pages/BlogShow.tsx",
+      "resources/js/pages/Blogs.tsx",
+      "resources/js/pages/CareerShow.tsx",
+      "resources/js/pages/Careers.tsx",
+      "resources/js/pages/ContactUs.tsx",
+      "resources/js/pages/Dashboard.tsx",
+      "resources/js/pages/DirectorateShow.tsx",
+      "resources/js/pages/Directorates.tsx",
+      "resources/js/pages/Error.tsx",
+      "resources/js/pages/Gallery.tsx",
+      "resources/js/pages/GalleryShow.tsx",
+      "resources/js/pages/HazardShow.tsx",
+      "resources/js/pages/Hazards.tsx",
+      "resources/js/pages/Home.tsx",
+      "resources/js/pages/Incidents.tsx",
+      "resources/js/pages/Login.tsx",
+      "resources/js/pages/News.tsx",
+      "resources/js/pages/NewsShow.tsx",
+      "resources/js/pages/Opportunities.tsx",
+      "resources/js/pages/OpportunityShow.tsx",
+      "resources/js/pages/PartnerShow.tsx",
+      "resources/js/pages/Partners.tsx",
+      "resources/js/pages/PublicLibrary.tsx",
+      "resources/js/pages/PublicPortal.tsx",
+      "resources/js/pages/Publications.tsx",
+      "resources/js/pages/Risk.tsx",
+      "resources/js/pages/Search.tsx",
+      "resources/js/pages/SitePageShow.tsx",
+      "resources/js/pages/SitePages.tsx",
+      "resources/js/pages/Volunteers.tsx",
+      "resources/js/pages/WarningShow.tsx",
+      "resources/js/pages/Warnings.tsx"
+    ],
+    "css": [
+      "assets/app-DDOV9mLh.css"
+    ]
+  },
+  "resources/js/pages/About.tsx": {
+    "file": "assets/About-BiurehkR.js",
+    "name": "About",
+    "src": "resources/js/pages/About.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_MinisterMessage-FLN0im76.js",
+      "_theme-CG7Gygdu.js"
+    ]
+  },
+  "resources/js/pages/Announcements.tsx": {
+    "file": "assets/Announcements-DqqLQLIB.js",
+    "name": "Announcements",
+    "src": "resources/js/pages/Announcements.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CatalogBoard-BSQVJDuX.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/BlogShow.tsx": {
+    "file": "assets/BlogShow-mgiak2_X.js",
+    "name": "BlogShow",
+    "src": "resources/js/pages/BlogShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_career-D7OnN8hB.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Blogs.tsx": {
+    "file": "assets/Blogs-BMy-Dpfu.js",
+    "name": "Blogs",
+    "src": "resources/js/pages/Blogs.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_career-D7OnN8hB.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/CareerShow.tsx": {
+    "file": "assets/CareerShow-DM-dFY5l.js",
+    "name": "CareerShow",
+    "src": "resources/js/pages/CareerShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AndmaLogo-BbfzmVcC.js",
+      "_career-D7OnN8hB.js",
+      "_CareersIcon-BurAn5Uw.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Careers.tsx": {
+    "file": "assets/Careers-BO-BV9hL.js",
+    "name": "Careers",
+    "src": "resources/js/pages/Careers.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_CareersIcon-BurAn5Uw.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_AndmaLogo-BbfzmVcC.js",
+      "_career-D7OnN8hB.js"
+    ]
+  },
+  "resources/js/pages/ContactUs.tsx": {
+    "file": "assets/ContactUs-CxG-Sk41.js",
+    "name": "ContactUs",
+    "src": "resources/js/pages/ContactUs.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PortalHero-KBvS91PR.js",
+      "_leaflet-BSDh4zsS.js",
+      "_PublicLayout-C3Vf6Rcw.js"
+    ]
+  },
+  "resources/js/pages/Dashboard.tsx": {
+    "file": "assets/Dashboard-Dn89EGg_.js",
+    "name": "Dashboard",
+    "src": "resources/js/pages/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_AndmaLogo-BbfzmVcC.js",
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_leaflet-BSDh4zsS.js",
+      "_warning-H0wfTIGx.js",
+      "_ThemeToggle-DKYU3Pe8.js"
+    ]
+  },
+  "resources/js/pages/DirectorateShow.tsx": {
+    "file": "assets/DirectorateShow-stF4lElG.js",
+    "name": "DirectorateShow",
+    "src": "resources/js/pages/DirectorateShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_directorate-visuals-DXbWsmoD.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PortalHero-KBvS91PR.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Directorates.tsx": {
+    "file": "assets/Directorates-R9TOTpFm.js",
+    "name": "Directorates",
+    "src": "resources/js/pages/Directorates.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_directorate-visuals-DXbWsmoD.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PortalHero-KBvS91PR.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Error.tsx": {
+    "file": "assets/Error-B4g0_e-_.js",
+    "name": "Error",
+    "src": "resources/js/pages/Error.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AndmaLogo-BbfzmVcC.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Gallery.tsx": {
+    "file": "assets/Gallery-Bg3u-FiT.js",
+    "name": "Gallery",
+    "src": "resources/js/pages/Gallery.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_photo-gallery-1-BIJdPAif.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/GalleryShow.tsx": {
+    "file": "assets/GalleryShow-En2PTuxV.js",
+    "name": "GalleryShow",
+    "src": "resources/js/pages/GalleryShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_photo-gallery-1-BIJdPAif.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/HazardShow.tsx": {
+    "file": "assets/HazardShow-DhRP1Q-i.js",
+    "name": "HazardShow",
+    "src": "resources/js/pages/HazardShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_hazard-C-kSSQEL.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Hazards.tsx": {
+    "file": "assets/Hazards-Cci4EXSx.js",
+    "name": "Hazards",
+    "src": "resources/js/pages/Hazards.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_hazard-C-kSSQEL.js",
+      "_HeroAlertMap-DF1p90L3.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Home.tsx": {
+    "file": "assets/Home-DrXtF8ko.js",
+    "name": "Home",
+    "src": "resources/js/pages/Home.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_LibraryLink-DU46b9gB.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_AfghanistanHazardMap-Dl-v9dgw.js",
+      "_partner-zqJbJxLU.js",
+      "_MinisterMessage-FLN0im76.js",
+      "_HeroAlertMap-DF1p90L3.js",
+      "_hazard-C-kSSQEL.js"
+    ],
+    "assets": [
+      "assets/sky-BTTfQZfb.webp"
+    ]
+  },
+  "resources/js/pages/Incidents.tsx": {
+    "file": "assets/Incidents-DDsT846j.js",
+    "name": "Incidents",
+    "src": "resources/js/pages/Incidents.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_afghanistan-provinces-DCtUi7-5.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js"
+    ]
+  },
+  "resources/js/pages/Login.tsx": {
+    "file": "assets/Login-DEo3G1sm.js",
+    "name": "Login",
+    "src": "resources/js/pages/Login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_AndmaLogo-BbfzmVcC.js",
+      "_ThemeToggle-DKYU3Pe8.js",
+      "resources/js/app.tsx",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/News.tsx": {
+    "file": "assets/News-QMzdFAS3.js",
+    "name": "News",
+    "src": "resources/js/pages/News.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_news-Co-VV5YC.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/NewsShow.tsx": {
+    "file": "assets/NewsShow-BR5OHVkh.js",
+    "name": "NewsShow",
+    "src": "resources/js/pages/NewsShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_news-Co-VV5YC.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Opportunities.tsx": {
+    "file": "assets/Opportunities-Csb1awzE.js",
+    "name": "Opportunities",
+    "src": "resources/js/pages/Opportunities.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_CareersIcon-BurAn5Uw.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_career-D7OnN8hB.js",
+      "_opportunity-CtXcWXes.js",
+      "_theme-CG7Gygdu.js"
+    ]
+  },
+  "resources/js/pages/OpportunityShow.tsx": {
+    "file": "assets/OpportunityShow-Clf5ehTM.js",
+    "name": "OpportunityShow",
+    "src": "resources/js/pages/OpportunityShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AndmaLogo-BbfzmVcC.js",
+      "_CareersIcon-BurAn5Uw.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_opportunity-CtXcWXes.js",
+      "_career-D7OnN8hB.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/PartnerShow.tsx": {
+    "file": "assets/PartnerShow-Dqu1MA9u.js",
+    "name": "PartnerShow",
+    "src": "resources/js/pages/PartnerShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_partner-zqJbJxLU.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Partners.tsx": {
+    "file": "assets/Partners-8dAvjijQ.js",
+    "name": "Partners",
+    "src": "resources/js/pages/Partners.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_partner-zqJbJxLU.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/PublicLibrary.tsx": {
+    "file": "assets/PublicLibrary-BsjfKeSm.js",
+    "name": "PublicLibrary",
+    "src": "resources/js/pages/PublicLibrary.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/PublicPortal.tsx": {
+    "file": "assets/PublicPortal-Dzk5HKql.js",
+    "name": "PublicPortal",
+    "src": "resources/js/pages/PublicPortal.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_hazard-C-kSSQEL.js",
+      "_PortalHero-KBvS91PR.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "resources/js/pages/About.tsx",
+      "resources/js/pages/ContactUs.tsx",
+      "resources/js/pages/Directorates.tsx",
+      "resources/js/pages/Risk.tsx",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Publications.tsx": {
+    "file": "assets/Publications-CMnZR-2J.js",
+    "name": "Publications",
+    "src": "resources/js/pages/Publications.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_CatalogBoard-BSQVJDuX.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Risk.tsx": {
+    "file": "assets/Risk-DyCd55yY.js",
+    "name": "Risk",
+    "src": "resources/js/pages/Risk.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_hazard-C-kSSQEL.js",
+      "_theme-CG7Gygdu.js",
+      "_afghanistan-provinces-DCtUi7-5.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_PublicLayout-C3Vf6Rcw.js"
+    ]
+  },
+  "resources/js/pages/Search.tsx": {
+    "file": "assets/Search-E1Xrcaq5.js",
+    "name": "Search",
+    "src": "resources/js/pages/Search.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_LibraryLink-DU46b9gB.js",
+      "_theme-CG7Gygdu.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/SitePageShow.tsx": {
+    "file": "assets/SitePageShow-D3e0EhbW.js",
+    "name": "SitePageShow",
+    "src": "resources/js/pages/SitePageShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/SitePages.tsx": {
+    "file": "assets/SitePages-Dx9F-lC_.js",
+    "name": "SitePages",
+    "src": "resources/js/pages/SitePages.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Volunteers.tsx": {
+    "file": "assets/Volunteers-DAvggz3R.js",
+    "name": "Volunteers",
+    "src": "resources/js/pages/Volunteers.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_CareersIcon-BurAn5Uw.js",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_andma-logo-nav-G106ftYR.js",
+      "_afghanistan-provinces-DCtUi7-5.js",
+      "_PublicLayout-C3Vf6Rcw.js"
+    ]
+  },
+  "resources/js/pages/WarningShow.tsx": {
+    "file": "assets/WarningShow-CVGnDYws.js",
+    "name": "WarningShow",
+    "src": "resources/js/pages/WarningShow.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_WarningsSvgMap-CdcXpl0_.js",
+      "_warning-H0wfTIGx.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  },
+  "resources/js/pages/Warnings.tsx": {
+    "file": "assets/Warnings-D4K4HRW2.js",
+    "name": "Warnings",
+    "src": "resources/js/pages/Warnings.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_GetInTouchBand-Bw_6Nt3A.js",
+      "_theme-CG7Gygdu.js",
+      "_WarningsSvgMap-CdcXpl0_.js",
+      "_warning-H0wfTIGx.js",
+      "_PublicLayout-C3Vf6Rcw.js",
+      "_andma-logo-nav-G106ftYR.js"
+    ]
+  }
+}

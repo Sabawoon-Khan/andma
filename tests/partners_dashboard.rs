@@ -25,9 +25,9 @@ async fn an_admin_can_publish_edit_and_delete_partners(app: Application) -> lara
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/partners");
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()
@@ -52,7 +52,7 @@ async fn an_admin_can_publish_edit_and_delete_partners(app: Application) -> lara
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/partners");
 
     app.assert_database_has(
         "partners",
@@ -67,7 +67,7 @@ async fn an_admin_can_publish_edit_and_delete_partners(app: Application) -> lara
     app.delete(&format!("/partner-listings/{}", partner.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/partners");
 
     app.assert_database_missing("partners", json!({ "id": partner.id }))
         .await;

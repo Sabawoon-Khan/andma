@@ -111,6 +111,7 @@ export default function PublicLayout({
     const footerSafety = [
         { label: ui.home, href: '/' },
         { label: t('warnings'), href: portalHref('warnings') },
+        { label: ui.incidents, href: portalHref('incidents') },
         { label: t('risk'), href: portalHref('risk') },
         { label: t('preparedness'), href: portalHref('preparedness') },
         { label: ui.hazards, href: portalHref('hazards') },

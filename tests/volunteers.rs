@@ -127,7 +127,7 @@ async fn an_admin_sees_volunteer_applications_on_the_dashboard(
     })
     .await?;
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()

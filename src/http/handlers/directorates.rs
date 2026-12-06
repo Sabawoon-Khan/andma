@@ -103,7 +103,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewDirectorate>) -> laravel::Result<Redirect> {
     create!(Directorate { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/directorates"))
 }
 
 pub async fn update(
@@ -111,7 +111,7 @@ pub async fn update(
     Valid(input): Valid<DirectorateInput>,
 ) -> laravel::Result<Redirect> {
     update!(directorate { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/directorates"))
 }
 
 pub async fn destroy(
@@ -121,5 +121,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     directorate.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/directorates"))
 }

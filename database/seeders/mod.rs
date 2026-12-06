@@ -7,6 +7,7 @@ mod blog_posts;
 mod directorates;
 mod disaster_types;
 mod gallery;
+mod incidents;
 mod job_openings;
 mod leadership;
 mod opportunities;
@@ -70,6 +71,11 @@ pub async fn warnings() -> laravel::Result<()> {
     warnings::seed().await
 }
 
+#[seeder]
+pub async fn incidents() -> laravel::Result<()> {
+    incidents::seed().await
+}
+
 #[seeder(default, without_events)]
 pub async fn database() -> laravel::Result<()> {
     create!(User {
@@ -98,6 +104,7 @@ pub async fn database() -> laravel::Result<()> {
     leadership::seed().await?;
     volunteers::seed().await?;
     warnings::seed().await?;
+    incidents::seed().await?;
 
     Ok(())
 }

@@ -111,7 +111,7 @@ async fn an_admin_can_manage_disaster_types_and_publications(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/hazards");
 
     let hazard = DisasterType::first_where(DisasterType::slug.eq("storm"))
         .await?
@@ -128,7 +128,7 @@ async fn an_admin_can_manage_disaster_types_and_publications(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/hazards");
 
     app.get("/hazards/storm")
         .await
@@ -152,7 +152,7 @@ async fn an_admin_can_manage_disaster_types_and_publications(
             ("published", "true"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/hazards");
 
     app.assert_database_has(
         "disaster_types",
@@ -167,12 +167,12 @@ async fn an_admin_can_manage_disaster_types_and_publications(
     app.delete(&format!("/disaster-publications/{}", publication.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/hazards");
 
     app.delete(&format!("/disaster-types/{}", hazard.id))
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/hazards");
 
     app.assert_database_missing("disaster_types", json!({ "id": hazard.id }))
         .await;

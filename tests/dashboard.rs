@@ -28,10 +28,15 @@ async fn a_member_sees_only_news_for_their_role_and_everyone(app: Application) -
     app.get("/dashboard")
         .acting_as(&member)
         .await
+        .assert_redirect_to("/dashboard/news");
+    app.get("/dashboard/news")
+        .acting_as(&member)
+        .await
         .assert_ok()
         .assert_inertia()
         .component("Dashboard")
         .equals("can_manage", false)
+        .equals("section", "news")
         .equals("accounts", json!([]))
         .equals("announcements", json!([members, everyone]));
 
@@ -64,7 +69,7 @@ async fn an_admin_can_create_an_account_and_change_its_role(app: Application) ->
             ("role", "member"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/accounts");
 
     let account = User::first_where(User::email.eq(email)).await?.unwrap();
     let role_url = format!("/accounts/{}/role", account.id);
@@ -79,14 +84,14 @@ async fn an_admin_can_create_an_account_and_change_its_role(app: Application) ->
         .acting_as(&admin)
         .form([("role", "staff")])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/accounts");
 
     let login = app
         .post("/login")
         .form([("email", email), ("password", "example-password")])
         .await;
     login.assert_redirect_to("/dashboard");
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .with_cookies_from(&login)
         .await
         .assert_ok()
@@ -114,7 +119,7 @@ async fn an_admin_can_publish_edit_and_delete_news(app: Application) -> laravel:
             ("audience", "staff"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/news");
 
     let announcement = Announcement::first_where(Announcement::title.eq("Road update"))
         .await?
@@ -129,7 +134,7 @@ async fn an_admin_can_publish_edit_and_delete_news(app: Application) -> laravel:
             ("audience", "all"),
         ])
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/news");
 
     app.assert_database_has(
         "announcements",
@@ -144,7 +149,7 @@ async fn an_admin_can_publish_edit_and_delete_news(app: Application) -> laravel:
     app.delete(&url)
         .acting_as(&admin)
         .await
-        .assert_redirect_to("/dashboard");
+        .assert_redirect_to("/dashboard/news");
     app.assert_database_missing("announcements", json!({"id": announcement.id}))
         .await;
 
@@ -181,7 +186,7 @@ async fn an_admin_sees_public_inbox_submissions_on_the_dashboard(app: Applicatio
     })
     .await?;
 
-    app.get("/dashboard")
+    app.get("/dashboard/overview")
         .acting_as(&admin)
         .await
         .assert_ok()

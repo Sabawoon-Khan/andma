@@ -123,7 +123,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewPartner>) -> laravel::Result<Redirect> {
     create!(Partner { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/partners"))
 }
 
 pub async fn update(
@@ -131,7 +131,7 @@ pub async fn update(
     Valid(input): Valid<PartnerInput>,
 ) -> laravel::Result<Redirect> {
     update!(partner { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/partners"))
 }
 
 pub async fn destroy(
@@ -141,5 +141,5 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     partner.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/partners"))
 }

@@ -113,7 +113,7 @@ pub async fn show(Params(slug): Params<String>, session: Session) -> laravel::Re
 
 pub async fn store(Valid(input): Valid<NewGalleryAlbum>) -> laravel::Result<Redirect> {
     create!(GalleryAlbum { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/gallery"))
 }
 
 pub async fn update(
@@ -121,7 +121,7 @@ pub async fn update(
     Valid(input): Valid<GalleryAlbumInput>,
 ) -> laravel::Result<Redirect> {
     update!(gallery_album { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/gallery"))
 }
 
 pub async fn destroy(
@@ -131,7 +131,7 @@ pub async fn destroy(
     user.authorize(UserPolicy::administer, ()).await?;
     gallery_album.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/gallery"))
 }
 
 pub async fn store_photo(
@@ -139,7 +139,7 @@ pub async fn store_photo(
     Valid(input): Valid<NewGalleryPhoto>,
 ) -> laravel::Result<Redirect> {
     create!(gallery_album.photos() { ..input }).await?;
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/gallery"))
 }
 
 pub async fn destroy_photo(
@@ -149,5 +149,5 @@ pub async fn destroy_photo(
     user.authorize(UserPolicy::administer, ()).await?;
     gallery_photo.delete().await?;
 
-    Ok(Redirect::to("/dashboard"))
+    Ok(Redirect::to("/dashboard/gallery"))
 }

@@ -68,5 +68,6 @@ pub(super) fn is_section(section: &str) -> bool {
             | "opportunities"
             | "partners"
             | "volunteers"
+            | "incidents"
     )
 }

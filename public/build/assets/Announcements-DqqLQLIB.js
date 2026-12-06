@@ -1,0 +1,1 @@
+import{t as e}from"./CatalogBoard-BSQVJDuX.js";import{n as t}from"./andma-logo-nav-G106ftYR.js";var n=t();function r({ui:t,articles:r,meta:i}){return(0,n.jsx)(e,{section:`announcements`,ui:t,articles:r,meta:i})}export{r as default};

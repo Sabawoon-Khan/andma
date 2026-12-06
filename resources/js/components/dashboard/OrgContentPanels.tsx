@@ -1,8 +1,8 @@
-import { Form, Link } from '@inertiajs/react';
+import { Form } from '@inertiajs/react';
 import { type Ref, useState } from 'react';
 
 import WarningMap from '../WarningMap';
-import { DataTable, Modal, StatusPill, TableActions, TextButton } from './ui';
+import { PanelHeader, ActionLink, DataTable, FormErrorBanner, Modal, StatusPill, TableActions, TextButton } from './ui';
 
 type Partner = {
     id: number;
@@ -82,12 +82,7 @@ export function PartnersPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Partners</h2>
-                <StatusPill>
-                    {partners.length} {partners.length === 1 ? 'partner' : 'partners'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Partners" count={partners.length} />
             <DataTable columns={['Name', 'Focus', 'Order', 'Status', '']} empty="No partners yet.">
                 {partners.map((item) => (
                     <tr key={item.id}>
@@ -102,12 +97,7 @@ export function PartnersPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/partners/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/partners/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -116,12 +106,7 @@ export function PartnersPanel({
                                     onBefore={() => window.confirm(`Delete “${item.name_en}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -152,27 +137,30 @@ function PartnerForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/partner-listings/${item.id}` : '/partner-listings'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Name (English)
-                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required />
+                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required  aria-invalid={Boolean(errors.name_en)}/>
                         {errors.name_en && <span role="alert">{errors.name_en}</span>}
                     </label>
                     <label>
                         Name (Dari)
-                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required />
+                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required  aria-invalid={Boolean(errors.name_dr)}/>
                         {errors.name_dr && <span role="alert">{errors.name_dr}</span>}
                     </label>
                     <label>
                         Name (Pashto)
-                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required />
+                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required  aria-invalid={Boolean(errors.name_ps)}/>
                         {errors.name_ps && <span role="alert">{errors.name_ps}</span>}
                     </label>
                     <label>
@@ -183,17 +171,17 @@ function PartnerForm({
                             maxLength={160}
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
                         Logo URL or path
-                        <input name="logo_url" defaultValue={item?.logo_url} maxLength={500} required />
+                        <input name="logo_url" defaultValue={item?.logo_url} maxLength={500} required  aria-invalid={Boolean(errors.logo_url)}/>
                         {errors.logo_url && <span role="alert">{errors.logo_url}</span>}
                     </label>
                     <label>
                         Website
-                        <input name="website_url" defaultValue={item?.website_url ?? ''} maxLength={500} />
+                        <input name="website_url" defaultValue={item?.website_url ?? ''} maxLength={500}  aria-invalid={Boolean(errors.website_url)}/>
                         {errors.website_url && <span role="alert">{errors.website_url}</span>}
                     </label>
                     <label>
@@ -241,11 +229,11 @@ function PartnerForm({
                         Publish on the public partners page
                     </label>
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save partner'}
                         </button>
                         {(close || cancel) && (
-                            <button type="button" className="text-sm font-semibold hover:underline" onClick={close ?? cancel}>
+                            <button type="button" className="dashboard-btn-secondary" onClick={close ?? cancel}>
                                 Cancel
                             </button>
                         )}
@@ -276,12 +264,7 @@ export function DirectoratesPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Directorates</h2>
-                <StatusPill>
-                    {directorates.length} {directorates.length === 1 ? 'unit' : 'units'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Directorates" count={directorates.length} />
             <DataTable columns={['Name', 'Type', 'Contact', 'Status', '']} empty="No directorates yet.">
                 {directorates.map((item) => (
                     <tr key={item.id}>
@@ -298,12 +281,7 @@ export function DirectoratesPanel({
                         <td>
                             <TableActions>
                                 {item.published ? (
-                                    <Link
-                                        href={`/directorates/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/directorates/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -312,12 +290,7 @@ export function DirectoratesPanel({
                                     onBefore={() => window.confirm(`Delete “${item.name_en}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -350,26 +323,29 @@ function DirectorateForm({
 }) {
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/directorate-listings/${item.id}` : '/directorate-listings'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Name (English)
-                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required />
+                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required  aria-invalid={Boolean(errors.name_en)}/>
                         {errors.name_en && <span role="alert">{errors.name_en}</span>}
                     </label>
                     <label>
                         Name (Dari)
-                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required />
+                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required  aria-invalid={Boolean(errors.name_dr)}/>
                     </label>
                     <label>
                         Name (Pashto)
-                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required />
+                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required  aria-invalid={Boolean(errors.name_ps)}/>
                     </label>
                     <label>
                         URL slug
@@ -379,7 +355,7 @@ function DirectorateForm({
                             maxLength={160}
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -430,11 +406,11 @@ function DirectorateForm({
                         Publish on the public directorates page
                     </label>
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save directorate'}
                         </button>
                         {(close || cancel) && (
-                            <button type="button" className="text-sm font-semibold hover:underline" onClick={close ?? cancel}>
+                            <button type="button" className="dashboard-btn-secondary" onClick={close ?? cancel}>
                                 Cancel
                             </button>
                         )}
@@ -465,12 +441,7 @@ export function LeadershipPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Leadership</h2>
-                <StatusPill>
-                    {members.length} {members.length === 1 ? 'member' : 'members'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Leadership" count={members.length} />
             <DataTable columns={['Name', 'Title', 'Reports to', 'Status', '']} empty="No leadership members yet.">
                 {members.map((item) => {
                     const parent = members.find((member) => member.id === item.parent_id);
@@ -493,12 +464,7 @@ export function LeadershipPanel({
                                         onBefore={() => window.confirm(`Delete “${item.name_en}”?`)}
                                     >
                                         {({ processing }) => (
-                                            <button
-                                                disabled={processing}
-                                                className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                            >
-                                                Delete
-                                            </button>
+                                            <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                         )}
                                     </Form>
                                 </TableActions>
@@ -540,26 +506,29 @@ function LeadershipForm({
 
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/leadership-members/${item.id}` : '/leadership-members'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Name (English)
-                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required />
+                        <input ref={titleRef} name="name_en" defaultValue={item?.name_en} maxLength={160} required  aria-invalid={Boolean(errors.name_en)}/>
                         {errors.name_en && <span role="alert">{errors.name_en}</span>}
                     </label>
                     <label>
                         Name (Dari)
-                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required />
+                        <input name="name_dr" defaultValue={item?.name_dr} maxLength={160} required  aria-invalid={Boolean(errors.name_dr)}/>
                     </label>
                     <label>
                         Name (Pashto)
-                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required />
+                        <input name="name_ps" defaultValue={item?.name_ps} maxLength={160} required  aria-invalid={Boolean(errors.name_ps)}/>
                     </label>
                     <label>
                         Title (English)
@@ -581,7 +550,7 @@ function LeadershipForm({
                             maxLength={160}
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -620,11 +589,11 @@ function LeadershipForm({
                         Publish on the About page
                     </label>
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save member'}
                         </button>
                         {(close || cancel) && (
-                            <button type="button" className="text-sm font-semibold hover:underline" onClick={close ?? cancel}>
+                            <button type="button" className="dashboard-btn-secondary" onClick={close ?? cancel}>
                                 Cancel
                             </button>
                         )}
@@ -698,12 +667,7 @@ export function WarningsPanel({
 
     return (
         <>
-            <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">Early warnings</h2>
-                <StatusPill>
-                    {warnings.length} {warnings.length === 1 ? 'warning' : 'warnings'}
-                </StatusPill>
-            </div>
+            <PanelHeader title="Early warnings" count={warnings.length} />
             <DataTable
                 columns={['Title', 'Type', 'Severity', 'Location', 'Status', '']}
                 empty="No warnings yet."
@@ -734,12 +698,7 @@ export function WarningsPanel({
                         <td>
                             <TableActions>
                                 {item.status !== 'draft' && item.status !== 'cancelled' ? (
-                                    <Link
-                                        href={`/warnings/${item.slug}`}
-                                        className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-brand hover:bg-[var(--brand-mint)]"
-                                    >
-                                        View
-                                    </Link>
+                                    <ActionLink href={`/warnings/${item.slug}`}>View</ActionLink>
                                 ) : null}
                                 <TextButton onClick={() => setEditing(item.id)}>Edit</TextButton>
                                 <Form
@@ -748,12 +707,7 @@ export function WarningsPanel({
                                     onBefore={() => window.confirm(`Delete “${item.title}”?`)}
                                 >
                                     {({ processing }) => (
-                                        <button
-                                            disabled={processing}
-                                            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-andma-red-dark hover:bg-andma-red-soft"
-                                        >
-                                            Delete
-                                        </button>
+                                        <TextButton type="submit" tone="danger" disabled={processing}>Delete</TextButton>
                                     )}
                                 </Form>
                             </TableActions>
@@ -787,17 +741,20 @@ function WarningForm({
 
     return (
         <Form
+            noValidate
+            options={{ preserveScroll: true }}
             action={item ? `/warning-listings/${item.id}` : '/warning-listings'}
             method={item ? 'put' : 'post'}
             className="portal-form"
-            onSuccess={close}
+            onSuccess={close ?? cancel}
             resetOnSuccess={!item}
         >
-            {({ errors, processing, recentlySuccessful }) => (
+            {({ errors, hasErrors, processing, recentlySuccessful }) => (
                 <>
+                    <FormErrorBanner show={hasErrors} />
                     <label>
                         Title
-                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required />
+                        <input ref={titleRef} name="title" defaultValue={item?.title} maxLength={200} required  aria-invalid={Boolean(errors.title)}/>
                         {errors.title && <span role="alert">{errors.title}</span>}
                     </label>
                     <label>
@@ -808,7 +765,7 @@ function WarningForm({
                             maxLength={160}
                             required
                             pattern="[a-z0-9]+(?:-[a-z0-9]+)*"
-                        />
+                         aria-invalid={Boolean(errors.slug)}/>
                         {errors.slug && <span role="alert">{errors.slug}</span>}
                     </label>
                     <label>
@@ -843,7 +800,7 @@ function WarningForm({
                     </label>
                     <label>
                         Location
-                        <input name="location" defaultValue={item?.location} maxLength={200} required />
+                        <input name="location" defaultValue={item?.location} maxLength={200} required  aria-invalid={Boolean(errors.location)}/>
                         {errors.location && <span role="alert">{errors.location}</span>}
                     </label>
                     <div className="space-y-2">
@@ -873,6 +830,7 @@ function WarningForm({
                                 value={latitude}
                                 onChange={(event) => setLatitude(Number(event.target.value))}
                                 required
+                                aria-invalid={Boolean(errors.latitude)}
                             />
                             {errors.latitude && <span role="alert">{errors.latitude}</span>}
                         </label>
@@ -885,6 +843,7 @@ function WarningForm({
                                 value={longitude}
                                 onChange={(event) => setLongitude(Number(event.target.value))}
                                 required
+                                aria-invalid={Boolean(errors.longitude)}
                             />
                             {errors.longitude && <span role="alert">{errors.longitude}</span>}
                         </label>
@@ -899,15 +858,15 @@ function WarningForm({
                     </label>
                     <label>
                         Details
-                        <textarea name="details" defaultValue={item?.details} rows={6} maxLength={50000} required />
+                        <textarea name="details" defaultValue={item?.details} rows={6} maxLength={50000} required  aria-invalid={Boolean(errors.details)}/>
                         {errors.details && <span role="alert">{errors.details}</span>}
                     </label>
                     <div className="flex items-center gap-4">
-                        <button className="portal-button" disabled={processing}>
+                        <button className="dashboard-btn" disabled={processing}>
                             {item ? 'Save changes' : 'Save warning'}
                         </button>
                         {(close || cancel) && (
-                            <button type="button" className="text-sm font-semibold hover:underline" onClick={close ?? cancel}>
+                            <button type="button" className="dashboard-btn-secondary" onClick={close ?? cancel}>
                                 Cancel
                             </button>
                         )}
